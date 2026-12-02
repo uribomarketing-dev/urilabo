@@ -2,7 +2,7 @@
 
 > 鹿児島市清水町のDX特化型・事業創出型 就労継続支援Ｂ型作業所。「仕事を、もらう場所じゃなく、つくる場所。」を掲げ、企業と一緒に仕事をつくる。合同会社Uriboが運営し、HOUSE OF INOYAグループの一員。
 
-最終更新：2026年11月23日（詳細版は https://urilabo.com/llms-full.txt ）
+最終更新：2026年12月2日（詳細版は https://urilabo.com/llms-full.txt ）
 
 ## 基本情報
 - 正式名称：就労継続支援Ｂ型作業所うりぼラボ（2025年10月1日開所、定員20名、事業所番号 4610108328）
@@ -51,6 +51,7 @@
 - [うりぼベース玉里・うりぼベース清水：毎月かかる費用](https://urilabo.com/base/hiyou/)
 - [うりぼベース玉里・うりぼベース清水：見学と体験利用の流れ](https://urilabo.com/base/kengaku/)
 - [うりぼベース玉里・うりぼベース清水：男性が暮らすグループホーム](https://urilabo.com/base/dansei/)
+- [うりぼベース玉里・うりぼベース清水：相談支援専門員・ご家族の方へ（空き・定員・費用・体験利用・入居までの流れ）](https://urilabo.com/base/shien/)
 - [HOUSE OF INOYA（グループ）](https://inoya.tokyo/)
 - [社歴・お知らせ](https://inoya.tokyo/history/)
 

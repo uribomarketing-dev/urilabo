@@ -1,0 +1,59 @@
+name: noindex-hero-video
+
+# 内部用ページ base/assets/hero-video-assemble.html（リポジトリ外、ConoHa 直置き）が Google に出ているため、
+# noindex の1行を足す。すでに入っていれば何もしない。変更前にバックアップを取る。
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/noindex-hero-video.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: "8022"
+      SSH_DIR: ${{ vars.SSH_DIR || 'public_html/urilabo.com/' }}
+    steps:
+      - name: Set up SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          python3 - <<'PY'
+          import os, re
+          k = os.environ["SSH_PRIVATE_KEY"].replace("\r", "").strip()
+          m = re.search(r"(-----BEGIN [A-Z ]+-----)(.*?)(-----END [A-Z ]+-----)", k, re.S)
+          if not m:
+              raise SystemExit("SSH_PRIVATE_KEY の形式が正しくありません")
+          body = re.sub(r"\s+", "", m.group(2))
+          lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+          with open(os.path.expanduser("~/.ssh/id_deploy"), "w") as f:
+              f.write(m.group(1) + "\n" + "\n".join(lines) + "\n" + m.group(3) + "\n")
+          PY
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Add noindex to hero-video-assemble.html
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "DIR='$SSH_DIR' bash -s" <<'REMOTE'
+          set -e
+          cd "$DIR/base/assets"
+          F=hero-video-assemble.html
+          [ -f "$F" ] || { echo "$F が見つかりません"; exit 1; }
+          if grep -qi '<meta name="robots"' "$F"; then echo "すでに noindex があります"; exit 0; fi
+          cp -p "$F" "$F.bak-$(date +%Y%m%d-%H%M%S)"
+          sed -i '0,/<meta name="viewport"[^>]*>/s//&\n<meta name="robots" content="noindex">/' "$F"
+          grep -n -i '<meta name="robots"' "$F" || { echo "追加に失敗"; exit 1; }
+          REMOTE
+
+      - name: Verify
+        run: |
+          sleep 3
+          curl -s https://urilabo.com/base/assets/hero-video-assemble.html | head -c 600 | grep -i 'noindex'
