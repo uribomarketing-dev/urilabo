@@ -44,6 +44,12 @@ for p in sorted(ROOT.rglob("*.html")):
 if blocks:
     parts.append("## よくある質問（各ページに表示しているものと同じ文面）\n" + "\n\n".join(blocks))
 body = "\n\n".join(parts) + "\n"
+# うりぼベース玉里・うりぼベース清水の番地と拠点別の電話は、llms.txt・llms-full.txt に載せない（町名までと共通窓口だけ）。
+# 元になる llms.txt やページのFAQに紛れ込んだら、作り直しを止める。
+PRIVATE = re.compile(r"玉里団地1丁目\s*85|清水町\s*16-5|099-220-5599|099-294-9174")
+hit = PRIVATE.search(body)
+if hit:
+    sys.exit(f"中止：うりぼベースの番地・拠点別電話が入っています → 「{hit.group(0)}」。llms.txt か該当ページのFAQから外してください。")
 out = ROOT / "llms-full.txt"
 old = out.read_text(encoding="utf-8") if out.exists() else ""
 strip = lambda t: re.sub(r"^最終更新：.*\n", "", t, flags=re.M)

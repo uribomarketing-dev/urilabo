@@ -26,7 +26,16 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 
 ## うりぼベースの空き状況の日付を変えるとき
 
-`python3 scripts/update_vacancy.py 2026年11月23日 2026年12月1日` のように、今の日付と新しい日付を渡します。base/ の5ページと llms-full.txt の日付がまとめて変わります。llms-full.txt は scripts/build_llms_full.py で作り直しません（番地と099番号が戻るため）。
+`python3 scripts/update_vacancy.py 2026年12月2日 2026年12月11日` のように、今の日付と新しい日付を渡します。base/ のページと llms.txt・llms-full.txt の日付がまとめて変わります。
+
+## うりぼベース玉里・うりぼベース清水の住所と電話の出し方
+
+- 入居相談のページ（base/ の本文）には、番地と拠点別の電話を載せます。
+- llms.txt・llms-full.txt と構造化データには、町名までと共通窓口（070-8482-5454）だけを載せます。scripts/build_llms_full.py は、番地や099番号が入っていると作り直しを止めます。
+
+## 職員の端末を計測から外すとき
+
+職員のスマホやパソコンで、一度だけ https://urilabo.com/?staff=1 を開きます。その端末からのアクセスは、Googleアナリティクスに記録されなくなります。戻すときは https://urilabo.com/?staff=0 を開きます。
 
 ## 関連
 

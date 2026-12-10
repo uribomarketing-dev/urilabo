@@ -15,6 +15,7 @@ FILES = [
     "base/shimizu/index.html",
     "base/dansei/index.html",
     "base/shien/index.html",
+    "llms.txt",
     "llms-full.txt",
 ]
 
