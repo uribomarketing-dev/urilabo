@@ -14,7 +14,7 @@
   --ink-soft:#6b5a4c;
   --paper:#fffdf9;
   --uribo:#d96f2b;
-  --uribo-deep:#b3541e;
+  --uribo-deep:#a94d19;
   --moss:#3f6b4f;
   --moss-pale:#eaf1ec;
   --sand:#f6efe6;
@@ -38,7 +38,7 @@ a{color:var(--uribo-deep)}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,253,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--stripe)}
-.header-in{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:14px}
+.header-in{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
 .logo-slot{width:42px;height:42px;border-radius:50%;border:2px dashed var(--stripe);display:grid;place-items:center;font-size:9px;color:var(--ink-soft);flex-shrink:0}
 .logo-type{font-family:'Zen Maru Gothic';font-weight:900;font-size:20px}
@@ -46,8 +46,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,253,249,.94);backdro
 nav{display:flex;gap:20px;font-size:14px;font-weight:500}
 nav a{text-decoration:none;color:var(--ink-soft)}
 nav a:hover,nav a:focus-visible{color:var(--uribo-deep)}
-.tel-btn{background:var(--uribo);color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
-.tel-btn:hover{background:var(--uribo-deep)}
+.tel-btn{background:var(--uribo-deep);color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.tel-btn:hover{background:#8f3f12}
 @media(max-width:820px){nav{display:none}}
 
 /* hero */
@@ -57,11 +57,11 @@ nav a:hover,nav a:focus-visible{color:var(--uribo-deep)}
 .hero-lede{margin-top:22px;color:var(--ink-soft);max-width:36em}
 .hero-verbs{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
 .verb{background:#fff;border:1.5px solid var(--stripe);border-radius:999px;padding:6px 18px;font-family:'Zen Maru Gothic';font-weight:700;font-size:15px}
-.verb b{color:var(--uribo)}
+.verb b{color:var(--uribo-deep)}
 .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-block;border-radius:999px;padding:14px 30px;font-weight:700;text-decoration:none;font-size:15px}
-.btn-fill{background:var(--uribo);color:#fff}
-.btn-fill:hover{background:var(--uribo-deep)}
+.btn-fill{background:var(--uribo-deep);color:#fff}
+.btn-fill:hover{background:#8f3f12}
 .btn-line{border:2px solid var(--moss);color:var(--moss)}
 .btn-line:hover{background:var(--moss-pale)}
 
@@ -78,7 +78,7 @@ nav a:hover,nav a:focus-visible{color:var(--uribo-deep)}
 /* sections */
 section{padding:76px 0}
 .sec-head{margin-bottom:38px}
-.sec-head .kana{color:var(--uribo);font-weight:700;font-size:14px;letter-spacing:.08em}
+.sec-head .kana{color:var(--uribo-deep);font-weight:700;font-size:14px;letter-spacing:.08em}
 .sec-head h2{font-size:clamp(25px,3.4vw,34px);font-weight:900;margin-top:6px}
 .sec-lede{color:var(--ink-soft);max-width:40em;margin-top:14px}
 
@@ -110,7 +110,7 @@ section{padding:76px 0}
 .cell .cat{font-size:12px;font-weight:700;color:var(--moss);letter-spacing:.06em}
 .cell h3{font-size:19px;font-weight:900;line-height:1.4}
 .cell p{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
-.cell .note{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--uribo)}
+.cell .note{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--uribo-deep)}
 .cell .big-line{
   font-family:'Zen Maru Gothic';font-weight:900;
   font-size:clamp(19px,2.6vw,24px);line-height:1.5;color:var(--uribo-deep);
@@ -200,14 +200,14 @@ footer .group{font-weight:700;letter-spacing:.1em}
   background:rgba(255,253,249,.96);border-top:1px solid var(--stripe);backdrop-filter:blur(6px);
 }
 .sticky-cta a{flex:1;text-align:center;border-radius:999px;padding:13px 0;font-weight:700;font-size:15px;text-decoration:none}
-.sticky-cta .call{background:var(--uribo);color:#fff}
+.sticky-cta .call{background:var(--uribo-deep);color:#fff}
 .sticky-cta .mail{border:2px solid var(--moss);color:var(--moss)}
 @media(max-width:760px){.sticky-cta{display:flex}}
 
 :focus-visible{outline:3px solid var(--uribo);outline-offset:2px}
 
 /* ロゴ配置 */
-.logo-img{height:48px;width:auto;display:block;margin-left:10px}
+.logo-img{height:48px;width:auto;display:block}
 .base-logo{height:70px;width:auto;margin-bottom:12px}
 .cell-logo{height:56px;width:auto;align-self:flex-start;margin-bottom:2px}
 .cell-hero .cell-logo{background:#fff;border-radius:10px;padding:5px 8px}
@@ -227,7 +227,7 @@ footer .group{font-weight:700;letter-spacing:.1em}
 .faq details{border-bottom:1px dashed var(--stripe);padding:6px 0}
 .faq summary{font-family:'Zen Maru Gothic';font-weight:700;font-size:16px;cursor:pointer;padding:12px 4px;list-style:none;display:flex;gap:10px;align-items:baseline}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q";color:#fff;background:var(--uribo);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:14px;flex-shrink:0}
+.faq summary::before{content:"Q";color:#fff;background:var(--uribo-deep);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:14px;flex-shrink:0}
 .faq details[open] summary{color:var(--uribo-deep)}
 .faq .ans{padding:0 4px 16px 40px;font-size:14.5px;color:var(--ink-soft)}
 /* 代表メッセージ */
@@ -251,7 +251,7 @@ footer .group{font-weight:700;letter-spacing:.1em}
 /* ── craft & motion ── */
 html{interpolate-size:allow-keywords}
 h1,h2,h3{text-wrap:balance}
-::selection{background:var(--uribo);color:#fff}
+::selection{background:var(--uribo-deep);color:#fff}
 section[id]{scroll-margin-top:76px}
 header{background:rgba(255,253,249,.72);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
 .ticker:hover .ticker-in{animation-play-state:paused}
