@@ -9,7 +9,7 @@
 - リンク先は inoya.tokyo/history/ と note.com/inovision/ のURLだけ許可する。
 - テスト用: NOTE_RSS_FILE / HISTORY_HTML_FILE でローカルファイルを指定できる。
 """
-import html, os, re, sys, urllib.request
+import html, os, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -32,8 +32,16 @@ def fetch(url, env_name):
     if path:
         return open(path, encoding="utf-8").read()
     req = urllib.request.Request(url, headers={"User-Agent": "urilabo-news-bot/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+    # 一時的に読み込めないことがあるので、間をあけて4回まで試す
+    for wait in (10, 30, 60, None):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except OSError as ex:
+            if wait is None:
+                raise
+            print(f"{url}: {ex}; retry in {wait}s", file=sys.stderr)
+            time.sleep(wait)
 
 
 def short_title(t):
@@ -49,8 +57,13 @@ def short_title(t):
         if wraps:
             t = t[1:-1]
     # 最初の一文だけ（長い副題を落とす）
-    if "。" in t[:-1]:
-        t = t.split("。")[0]
+    # 「あのね。」のように、かっこの中にある「。」では切らない
+    depth = 0
+    for i, ch in enumerate(t):
+        depth += (ch in "「『（") - (ch in "」』）")
+        if ch == "。" and depth <= 0:
+            t = t[:i]
+            break
     return t.rstrip("。")
 
 
