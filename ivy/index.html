@@ -22,7 +22,7 @@
   --paper-deep:#E9E5DA;
   --white:#FBFAF6;
   --ink:#222923;
-  --muted:#6B7169;
+  --muted:#5F655D;
   --ivy:#394B3F;
   --ivy-deep:#202C25;
   --ivy-soft:#647568;
@@ -102,7 +102,7 @@ section.alt .section-kicker{color:#C3AE79}
 .lab-aside b{display:block;margin-bottom:6px;color:var(--ivy);font-size:13px;letter-spacing:.04em}
 .lab-quick{list-style:none;border-top:1px solid var(--line)}
 .lab-quick li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.lab-quick .lab-no{font-family:var(--display);color:var(--brass);font-size:18px}
+.lab-quick .lab-no{font-family:var(--display);color:#735F33;font-size:18px}
 .lab-quick b{display:block;color:var(--ivy-deep);font-size:14px;font-weight:600;line-height:1.5}
 .lab-quick span:last-child{font-size:13px;line-height:1.6;color:var(--muted)}
 .ivy-grid p+p{margin-top:17px}
@@ -132,6 +132,11 @@ section.alt .story-ornament .ink{stroke:#D6CBAA}
 .twin-card h3{font-size:14px;font-weight:500;color:#D2BD88;letter-spacing:.1em;margin-bottom:10px}
 .twin-card p{font-size:14px;line-height:1.95;color:#C4C9BF}
 .twin-note{margin:29px auto 0;max-width:54em;font-size:14px;color:#B9C0B6;line-height:2}
+/* 明るい背景の区画では、上の薄い文字色を濃い色に替える */
+section:not(.alt) .twin-lead,section:not(.alt) .twin-lead b{color:var(--ink)}
+section:not(.alt) .twin-grid,section:not(.alt) .twin-card{border-color:var(--line)}
+section:not(.alt) .twin-card h3{color:#735F33}
+section:not(.alt) .twin-card p,section:not(.alt) .twin-note{color:#4E584F}
 
 /* Stellar feature */
 .stellar{position:relative;overflow:hidden;background:#E8E4D9;color:var(--ink);padding:clamp(28px,5vw,58px);}
