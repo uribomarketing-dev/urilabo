@@ -29,13 +29,13 @@ if(toggles.length||cards.length){
       if(!el.dataset.orig)el.dataset.orig=el.innerHTML;
       el.innerHTML=on?el.dataset.easy:el.dataset.orig;
     });
-    toggles.forEach(t=>{t.setAttribute('aria-pressed',String(on));t.textContent=on?'もとの ひょうじに もどす':'やさしい日本語'});
-    try{localStorage.setItem('easy144',on?'1':'0')}catch(e){}
+    toggles.forEach(t=>{t.setAttribute('aria-pressed',String(on));t.textContent=on?'ふつうの文章にもどす':'わかりやすい日本語'});
+    try{localStorage.setItem('easyja',on?'1':'0')}catch(e){}
   };
   const flip=()=>apply(!d.body.classList.contains('easy-mode'));
   toggles.forEach(t=>t.addEventListener('click',flip));
   cards.forEach(c=>c.addEventListener('click',flip));
-  let saved=null;try{saved=localStorage.getItem('easy144')}catch(e){}
+  let saved=null;try{saved=localStorage.getItem('easyja')}catch(e){}
   if(saved==='1')apply(true);
 }
 
