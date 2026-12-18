@@ -53,6 +53,7 @@
 - [うりぼベース玉里・うりぼベース清水：空き状況](https://urilabo.com/base/aki/)
 - [うりぼベース玉里・うりぼベース清水：毎月かかる費用](https://urilabo.com/base/hiyou/)
 - [うりぼベース玉里・うりぼベース清水：見学と体験利用の流れ](https://urilabo.com/base/kengaku/)
+- [うりぼベース玉里・うりぼベース清水：食事のこと（祁答院農園の野菜とお米・食費）](https://urilabo.com/base/shokuji/)
 - [うりぼベース玉里・うりぼベース清水：男性が暮らすグループホーム](https://urilabo.com/base/dansei/)
 - [うりぼベース玉里・うりぼベース清水：相談支援専門員・ご家族の方へ（空き・定員・費用・体験利用・入居までの流れ）](https://urilabo.com/base/shien/)
 - [HOUSE OF INOYA（グループ）](https://inoya.tokyo/)
@@ -61,6 +62,7 @@
 ## サブページ
 - [鹿児島市でB型作業所を探している方へ（B型とは・利用できる方・選ぶポイント・見学の流れ・FAQ）](https://urilabo.com/kagoshima-b-type/)
 - [うりぼラボの見学・体験の流れ（申し込みの方法・利用開始までの5つの段階・見学のときに聞いてみたいこと）](https://urilabo.com/kengaku/)
+- [うりぼラボの軽食のこと（祁答院農園の野菜とお米・自己負担200円）](https://urilabo.com/shokuji/)
 - [うりぼラボの工賃と利用料（工賃は実績ベースで1日800円・利用料の自己負担上限・軽食200円）](https://urilabo.com/kouchin/)
 - [うりぼラボの仕事内容（アクセサリー・農園食・販売マルシェ・デジタル企画の4つの柱）](https://urilabo.com/work/)
 - [「DX特化型・事業創出型」とは（行政上の区分ではなく、うりぼラボ独自の方針の呼び名）](https://urilabo.com/dx-jigyo/)
