@@ -161,9 +161,31 @@
       box.innerHTML = ts[j].innerHTML;
       ts[j].parentNode.insertBefore(box, ts[j]);
     }
+    clearTop();
     var h1 = d.querySelector('h1'), t = d.querySelector('.easyja-sum .ej-title');
     if (t && !(h1 && h1.offsetParent !== null)) t.setAttribute('aria-level', '1');
     return ts.length;
+  }
+
+  // 画面の上に固定されたヘッダーがあるとき、要点カードがその下に隠れないようにする
+  function clearTop() {
+    var box = d.querySelector('.easyja-sum');
+    if (!box) return;
+    var h = 0, all = d.body.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.id === 'easyja-btn' || el.id === 'easyja-note') continue;
+      var cs = getComputedStyle(el);
+      if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden') {
+        var r = el.getBoundingClientRect();
+        if (r.height > 0 && r.height < innerHeight * 0.4 && r.width > innerWidth * 0.5 && r.top < 4 && r.top > -4) h = Math.max(h, r.bottom);
+      }
+    }
+    box.style.marginTop = '';
+    box.style.scrollMarginTop = (h + 12) + 'px';
+    var top = box.getBoundingClientRect().top + (window.pageYOffset || 0);
+    var need = Math.max(h + 16, 76);
+    if (top < need) box.style.marginTop = (parseFloat(getComputedStyle(box).marginTop) + need - top) + 'px';
   }
 
   function showNote(msg) {
@@ -209,7 +231,7 @@
     d.body.appendChild(btn);
     if (read()) apply(true, false);
     place();
-    addEventListener('resize', place);
+    addEventListener('resize', function () { place(); clearTop(); });
     setTimeout(place, 600);
   }
 
