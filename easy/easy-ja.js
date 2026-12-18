@@ -127,7 +127,7 @@
   function words() {
     if (worded) return;
     worded = true;
-    var els = d.body.querySelectorAll('a,button,span,summary,label,th,dt,dd,td,h2,h3,h4,p,li,b,strong,em,small,option');
+    var els = d.body.querySelectorAll('a,button,span,summary,label,th,dt,dd,td,h2,h3,h4,p,li,b,strong,em,small');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (el.children.length || el.hasAttribute('data-easy') || el.id === 'easyja-btn') continue;
