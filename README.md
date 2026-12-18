@@ -44,10 +44,10 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 
 ## わかりやすい日本語（かんたん版）
 
-全ページの右下に「わかりやすい日本語」のボタンがあります（easy/easy-ja.js。1-44 だけは 1-44/app.js）。押すと、そのページの要点だけを短い文で読めます。
+全ページの右下に「わかりやすい日本語」のボタンがあります（easy/easy-ja.js。1-44 も同じ）。押すと、そのページの要点だけを短い文で読めます。
 
 - 要点は、各ページの `<template data-easy-sum>` の中に書きます。かんたん版では、このカードが出て、`data-easy-hide` を付けた本文は隠れます。
 - トップと 404 は、文ごとに `data-easy="…"` で入れ替えています。
 - 書き方：分かち書きはしない。短い文を1行ずつ。難しい言葉には読みがな（ruby）を付ける。事実（日付・金額・電話・住所）は本文と同じにする。
 - 本文の事実を変えたときは、同じページのかんたん版も直します。空き状況の日付は scripts/update_vacancy.py がカードの中もまとめて変えます。
-- ediblespoon/ は自動では反映されません（ediblespoon-sync の push を手で動かします）。
+- ediblespoon/ は自動では反映されません（ediblespoon-sync の push を手で動かします）。別ドメインなので、共通スクリプトは https://urilabo.com/easy/easy-ja.js を読み込みます。
