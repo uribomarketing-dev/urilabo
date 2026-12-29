@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写真受付</title></head>
+<body><p id="m">QRをもう一度読んでください</p>
+<script>
+var a = location.hash.slice(1).split('.');
+if (/^\d+$/.test(a[0]) && /^\w+$/.test(a[1] || '')) {
+  document.getElementById('m').textContent = '写真受付を開いています';
+  location.replace('https://script.google.com/macros/s/AKfycbxqSlAgSGdaMm43k8qd_5nie9c_YIVIvj3-m0wfE8z8YfWR6QJHCi-tSvDChKiAD9XV/exec?s=' + a[0] + '&k=' + a[1]);
+}
+</script></body></html>
