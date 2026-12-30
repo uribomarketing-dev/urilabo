@@ -8,5 +8,11 @@ window.OGOJO_CONFIG = {
   shipping: null,
   currency: "JPY",
   plannedPrice: 4400,
-  plannedBonusCount: 44
+  plannedBonusCount: 44,
+  // ここから下はアタッチメントの設定。金額・数・割引はすべて仮
+  attachSlots: 4,
+  // どれでも1つ同じ値段にして、迷わず足せるようにする
+  attachPrices: { month: 1100, key: 1100, whistle: 1100, hand: 1100, lip: 1100 },
+  // 値引きはしない。3つ足すと送料が無料になる
+  attachFreeShip: { count: 3 }
 };
