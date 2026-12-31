@@ -206,6 +206,23 @@ td:first-child{min-width:6.5em}
 .gbox{background:var(--mark);border-radius:4px;padding:14px 18px;margin:0 0 14px}
 .gbox p:last-child,.gbox ul:last-child{margin-bottom:0}
 p.src{font-size:.85rem;line-height:1.7}
+details.kz{margin:0 0 12px}
+details.kz summary{display:grid;gap:2px;padding:14px 16px;list-style:none;position:relative;padding-right:44px}
+details.kz summary::-webkit-details-marker{display:none}
+details.kz summary::after{content:"＋";position:absolute;right:16px;top:14px;font-weight:700}
+details.kz[open] summary::after{content:"－"}
+details.kz summary .k{font-size:.8rem;font-weight:700;border:1px solid var(--ink);border-radius:3px;padding:0 .5rem;justify-self:start;line-height:1.7}
+details.kz summary b{font-size:1.1rem;line-height:1.5}
+details.kz summary .goal{font-weight:500;font-size:.95rem;color:var(--muted);line-height:1.6}
+.kzb{padding:6px 16px 16px}
+.kzb p{padding:0}
+p.koe{border-left:5px solid var(--yellow);padding:4px 0 4px 14px;font-weight:700}
+.scene{display:grid;gap:12px;grid-template-columns:1fr;list-style:none;padding:0;margin:0 0 14px}
+@media(min-width:620px){.scene{grid-template-columns:1fr 1fr}}
+.scene li{margin:0;border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:4px;padding:12px 14px;background:var(--bg)}
+.scene b{display:block;font-size:1.05rem}
+.scene span{display:block;margin:2px 0 6px}
+@media print{details.kz summary::after{content:""}}
 </style>
 <script src="/easy/easy-ja.js?v=20261219b" defer></script></head>
 <body>
@@ -226,6 +243,17 @@ p.src{font-size:.85rem;line-height:1.7}
 <template data-easy-sum><p class="ej-label">このページのかんたん版</p><p class="ej-title" role="heading" aria-level="2">スマホトラブルの<ruby>教材<rt>きょうざい</rt></ruby></p><p>スマホのトラブルについて、<ruby>印刷<rt>いんさつ</rt></ruby>して使える紙を<ruby>置<rt>お</rt></ruby>いています。<br>お金はかかりません。<br><ruby>支援者<rt>しえんしゃ</rt></ruby>や先生が、<ruby>配<rt>くば</rt></ruby>ったり、はったりできます。</p><p class="ej-h" role="heading" aria-level="3">どんな紙があるか</p><p>はる紙、<ruby>配<rt>くば</rt></ruby>る紙が4<ruby>種類<rt>しゅるい</rt></ruby>あります。<br>支援者や先生が使う紙が5種類あります。<br>今月の<ruby>注意<rt>ちゅうい</rt></ruby>の紙が1種類あります。</p><p class="ej-h" role="heading" aria-level="3">使いかた</p><p>1. このページで、使いたい紙をえらびます。<br>2. 「PDFを開く」を押します。<br>3. A4の紙に印刷します。</p><p class="ej-h" role="heading" aria-level="3">こまったとき</p><p>紙に書いていないことでこまったら、LINEで<ruby>相談<rt>そうだん</rt></ruby>できます。</p><div class="ej-btns"><a href="https://line.me/R/ti/p/@839fvugi" target="_blank" rel="noopener">LINEで相談する</a></div><p class="ej-foot">くわしく読みたいときは、右下の「ふつうの文章にもどす」を押してください。</p></template>
 
 <div data-easy-hide class="answer"><b>ひとことで言うと</b><p>うりぼのスマホ相談室が作った、スマホトラブルの教材です。グループホームや作業所の職員、相談支援専門員、特別支援学校の先生、ご家族が、印刷してそのまま使えます。新しい手口が出たときは「今月の注意」を入れ替えます。</p></div>
+
+<section data-easy-hide id="scene"><h2>使う場面から選ぶ</h2>
+<ul class="scene">
+<li><b>はじめて使う</b><span>まず貼る2枚と、15分の進め方です。</span><a href="#list">教材01・02・07</a>／<a href="guide/#k01">解説を読む</a></li>
+<li><b>本人から相談を受けた</b><span>最初の5分の聞き方と、電話の前のメモです。</span><a href="pdf/04-kikikata.pdf">教材04</a>・<a href="pdf/08-kiroku.pdf">教材08</a>／<a href="guide/#k04">解説を読む</a></li>
+<li><b>使い方を本人と決めたい</b><span>お金、時間、見せる人を決めるシートと、請求の見方です。</span><a href="pdf/05-hanashiai.pdf">教材05</a>・<a href="pdf/06-seikyu.pdf">教材06</a>／<a href="guide/#k05">解説を読む</a></li>
+<li><b>授業や集まりで話す</b><span>配る紙と、進める人のための解説です。</span><a href="pdf/03-konna-gamen.pdf">教材03</a>・<a href="pdf/07-15fun.pdf">教材07</a>／<a href="guide/#k07">解説を読む</a></li>
+<li><b>おどされている、渡してしまった</b><span>口座やスマホを求められたときの紙と、連絡先です。</span><a href="pdf/10-watasanai.pdf">教材10</a>・<a href="pdf/02-renrakusaki.pdf">教材02</a>／<a href="guide/#k10">解説を読む</a></li>
+<li><b>職員の研修をしたい</b><span>30分でできる進め方を、解説のページに載せています。</span><a href="guide/#kenshu">研修の進め方を見る</a></li>
+</ul>
+<p>急ぐときは、身の危険は110、詐欺やおどしは#9110、契約や請求は188に、先に電話してください。</p></section>
 
 <section data-easy-hide id="now"><h2>今月の注意（2027年1月）</h2>
 <!-- TREND:START この中は毎週の更新で入れ替える。書くのは出典で確かめた内容だけ -->
@@ -254,8 +282,8 @@ p.src{font-size:.85rem;line-height:1.7}
 <p>相談室は、スマホを取り上げたり禁止したりする前に、どう使うかを本人と一緒に決めるやり方をとっています。設定を変えるときは、本人のいる所で、本人に説明してから変えます。</p></section>
 
 <section data-easy-hide id="guide"><h2>教材の解説（支援者・先生用）</h2>
-<div class="toguide"><img src="img/uribo-kakunin.webp" width="439" height="480" alt="" loading="lazy" decoding="async"><div><h3>背景にある実際のトラブルを、教材ごとにまとめました</h3>
-<p>架空請求、サポート詐欺、SNS型ロマンス詐欺、性的な画像を使ったおどし、課金、口座の譲り渡し。教材の言葉の後ろにある事件と件数を、出典つきで読めます。聞かれやすい質問と答え方も載せています。</p>
+<div class="toguide"><img src="img/uribo-kakunin.webp" width="439" height="480" alt="" loading="lazy" decoding="async"><div><h3>背景を知って、声かけを練習できます</h3>
+<p>教材の言葉の後ろにある実際の事件と件数を、出典つきで読めます。進め方、事例、声かけの例、できたかの確かめ方、迷ったときの判断も、教材ごとに載せています。職員の研修にも使えます。</p>
 <p class="btns"><a class="dl" href="guide/">教材の解説を読む</a></p></div></div>
 <p>教材ごとに、A4で1枚の手引き（PDF）にもしています。職員の研修や、授業の準備で配れます。</p></section>
 
