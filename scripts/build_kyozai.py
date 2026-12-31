@@ -758,8 +758,8 @@ def build_guide_page():
 <p class="meta">受付時間：毎日9:00〜17:00／相談は無料</p></div>
 <section data-easy-hide id="group"><h2>合同会社Uriboの事業所</h2>
 <div class="bnrs">
-<a class="bnr" href="/base/"><img src="/images/gh_tamazato-washitsu.webp" width="1200" height="900" alt="うりぼベース玉里の和室の居室" loading="lazy" decoding="async"><span><b>うりぼベース玉里・うりぼベース清水</b><span>鹿児島市のグループホーム（共同生活援助）です。</span><em>空き状況と見学の相談を見る</em></span></a>
-<a class="bnr" href="/"><img class="lg" src="/images/logo_labo.png" width="700" height="379" alt="うりぼラボ" loading="lazy" decoding="async"><span><b>うりぼラボ</b><span>DX特化型・事業創出型 就労継続支援B型作業所です。鹿児島市にあります。</span><em>見学と体験の案内を見る</em></span></a>
+<a class="bnr" href="/base/"><picture><source media="(min-width:700px)" srcset="/smaho/soudan/img/bnr-base-pc.webp" width="1200" height="400"><img src="/smaho/soudan/img/bnr-base-sp.webp" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/"><picture><source media="(min-width:700px)" srcset="/smaho/soudan/img/bnr-labo-pc.webp" width="1200" height="400"><img src="/smaho/soudan/img/bnr-labo-sp.webp" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
 </div>
 <p>私たちは、<a href="https://inoya.tokyo/" target="_blank" rel="noopener">HOUSE OF INOYA</a> の一員です。</p></section>
 <section data-easy-hide><h2>あわせて読まれているページ</h2><div class="related"><a href="/smaho/soudan/kyozai/">支援者・先生のためのスマホトラブル教材<span>印刷して配れるA4の教材（無料）</span></a><a href="/smaho/soudan/">うりぼのスマホ相談室<span>障がいのある人のスマホトラブルを、LINEで無料で相談できる窓口</span></a></div></section>
