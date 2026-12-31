@@ -6,6 +6,7 @@
 
 作るもの：
   smaho/soudan/kyozai/pdf/*.pdf      … A4の教材（1枚ずつ）と、教材ごとの解説の手引き（t01〜。支援者・先生用）
+  smaho/soudan/kyozai/pdf/all-kyozai.pdf・all-tebiki.pdf … 教材10枚と手引き10枚を、それぞれ1つにまとめたPDF
   smaho/soudan/kyozai/img/*.webp     … 一覧に出す見本の画像
   fonts/zenmarugothic-*-kyozai.woff2 … 一覧ページで使う文字だけを入れた書体
 一覧ページ（smaho/soudan/kyozai/index.html）は手で直す。教材の文面はこのファイルの SHEETS に書く。
@@ -803,6 +804,11 @@ def main():
             bad.append(slug); continue
         Image.open(pages[0]).convert('RGB').save(OUT / 'img' / f'{slug}.webp', quality=80, method=6)
         print(slug, pdf.stat().st_size)
+    # まとめて印刷する人のためのPDF（教材10枚、手引き10枚）
+    order = lambda pre: sorted((OUT / 'pdf').glob(pre), key=lambda f: (f.name.lstrip('t')[:2]))
+    for name, files in (('all-kyozai.pdf', order('[0-9][0-9]-*.pdf')), ('all-tebiki.pdf', order('t[0-9][0-9]-*.pdf'))):
+        subprocess.run(['pdfunite', *map(str, files), str(OUT / 'pdf' / name)], check=True)
+        print(name, len(files), (OUT / 'pdf' / name).stat().st_size)
     shutil.rmtree(tmp)
     if bad:
         sys.exit('中止：1枚に収まっていません → ' + '、'.join(bad))
