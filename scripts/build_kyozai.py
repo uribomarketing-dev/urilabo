@@ -749,6 +749,8 @@ def build_guide_page():
 <li><b>確かめる（5分）</b>「できたかの確かめ方」を見て、次に本人と使う日を決めます。</li>
 </ol>
 <p>配るときは、教材ごとの手引き（A4で1枚のPDF）を使えます。聞かれて答えられないことは、「一緒に調べよう」と言ってください。それが合言葉の見本になります。</p></section>
+<section data-easy-hide id="about"><h2>私たちについて</h2>
+<p>この解説は、うりぼのスマホ相談室が作っています。運営しているのは、鹿児島市でグループホーム「うりぼベース玉里」「うりぼベース清水」と就労継続支援B型作業所「うりぼラボ」を運営している合同会社Uriboです。くわしくは<a href="/smaho/soudan/kyozai/#about">教材ページの「私たちについて」</a>に書いています。</p></section>
 <div data-easy-hide class="cta"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img class="cta-logo" src="/smaho/soudan/logo.png" width="720" height="360" alt="" loading="lazy" decoding="async"></picture><h2>説明に迷ったら、送ってください</h2>
 <p>支援者や先生からの相談も、無料で受けています。</p>
 <div class="row"><a class="btn line lg" href="{line}" target="_blank" rel="noopener">LINEで無料相談する</a></div>
