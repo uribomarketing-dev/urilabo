@@ -652,3 +652,7 @@ dialog{border-radius:0;box-shadow:0 18px 50px #0003;background:#faf9f6;max-heigh
 }
 @media(prefers-reduced-motion:no-preference){.att-charm-preview{transition:transform .18s ease}}
 @media(prefers-reduced-motion:reduce){.att-month:hover .att-charm-preview{transform:none}}
+
+.legal-list{margin:0;display:grid;gap:14px;font-size:13px;line-height:1.8}.legal-list dt{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:0 0 2px}.legal-list dd{margin:0}
+#policy .legal-list div{display:block;border:0;padding:0}#policy .legal-list dt,#policy .legal-list dd{text-align:left;display:block}
+.len-text{font-size:13px;line-height:1.7;margin:10px 0 2px;color:var(--ink)}.len-text.warn{color:var(--chosen)}.attach-figure [data-move]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
