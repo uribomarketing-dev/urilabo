@@ -165,6 +165,10 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 .cta-logo{width:min(70%,280px);height:auto;margin:0 auto 10px}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
+/* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_soudan_font.py */
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2) format("woff2")}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 </style>
 <script src="/easy/easy-ja.js?v=20261219b" defer></script></head>
 <body>
