@@ -159,14 +159,57 @@ function strand(c,bonus,items,standalone=false){
 const chipBox=c=>"radial-gradient(circle at 56% 44%,"+c.drop+" 0 5%,color-mix(in srgb,"+c.drop+" 55%,"+c.hex+") 8%,transparent 12%),radial-gradient(circle at 62% 53%,color-mix(in srgb,"+c.drop+" 70%,"+c.hex+") 0 1.4%,transparent 3%),radial-gradient(circle at 50% 50%,"+c.hex+" 0 36%,transparent 36.6%),#f6f2eb";
 const bags=[{name:"黒",id:"black",hex:"#272624"},{name:"生成り",id:"ivory",hex:"#e6d8c0"},{name:"茶",id:"brown",hex:"#855b39"}];
 const $=id=>document.getElementById(id);
-// アタッチメント。価格・セット割・付けられる数は config.js で変えられる（すべて仮）
+
+// 付けた姿の図。1mm＝2の実寸比で描く。輪は根本・中ほど・先端の3か所
+function hang3(c,bonus){
+  const S=2,L=cfg.bodyLengthMm||140,RP=cfg.ringPos||.4,CL=12,TOPY=10,CX=220,OY=26,G="#a28b68",INK="#211d1b";
+  const ringY={top:TOPY,mid:Math.round(L*RP),tip:L};
+  const list=[{id:"_lip",name:"リップホルダー（付属）",len:70,w:13,t:"lip",at:"mid",fixed:true}];
+  if(bonus)list.push({id:"_bonus",name:"5cmチャーム（はじまりの44本）",len:50,w:9,t:"charm",at:"mid",fixed:true,col:c});
+  cart.months.forEach(i=>list.push({id:"_m"+i,name:colors[i].en+"のチャーム",len:30,w:9,t:"charm",at:"mid",fixed:true,col:colors[i]}));
+  cart.items.forEach(id=>{const it=ATT.find(x=>x.id===id);list.push({id,name:it.name,len:it.len,w:it.w,t:it.t,at:posOf(id)})});
+  const side={top:[78,122,166],mid:[-78,-122,-166,-200],tip:[0,-34,34]},used={top:0,mid:0,tip:0};
+  let total=L,over=[],o="";
+  const shape=(it,x,y,bad)=>{
+    const h=it.len*S,w=it.w*S,st=bad?"#9a3443":INK,f=bad?"#f3dcdc":"#fdfcf9";
+    let s='<line x1="'+x+'" y1="'+(y-CL*S+5)+'" x2="'+x+'" y2="'+y+'" stroke="'+G+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+(y-CL*S)+'" r="5" fill="none" stroke="'+G+'" stroke-width="2.4"/>';
+    if(it.t==="key"){const r=w/2;s+='<ellipse cx="'+x+'" cy="'+(y+r*1.25)+'" rx="'+r+'" ry="'+(r*1.25)+'" fill="#2b2a2e" stroke="'+st+'"/><rect x="'+(x-5)+'" y="'+(y+r*2.4)+'" width="10" height="'+(h-r*2.4)+'" rx="2" fill="#d9d5cd" stroke="'+st+'"/>';}
+    else if(it.t==="hand"){s+='<rect x="'+(x-w*.3)+'" y="'+y+'" width="'+(w*.6)+'" height="'+(h*.2)+'" rx="3" fill="'+f+'" stroke="'+st+'"/><path d="M'+(x-w*.36)+' '+(y+h*.2)+' L'+(x+w*.36)+' '+(y+h*.2)+' L'+(x+w/2)+' '+(y+h)+' L'+(x-w/2)+' '+(y+h)+' Z" fill="'+f+'" stroke="'+st+'"/>';}
+    else if(it.t==="charm"){const k=Math.max(3,Math.round(it.len/9));for(let i=0;i<k;i++)s+='<circle cx="'+x+'" cy="'+(y+8+i*(h-16)/(k-1))+'" r="'+(i%2?6:8)+'" fill="'+(i%2?it.col.s:it.col.m)+'" stroke="'+st+'" stroke-width=".8"/>';}
+    else{s+='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+f+'" stroke="'+st+'"/><line x1="'+(x-w/2)+'" y1="'+(y+h*.28)+'" x2="'+(x+w/2)+'" y2="'+(y+h*.28)+'" stroke="'+st+'" stroke-width=".8"/>';}
+    return s;
+  };
+  list.forEach(it=>{
+    const ry=ringY[it.at],slot=side[it.at][Math.min(used[it.at]++,side[it.at].length-1)],end=ry+CL+it.len,bad=it.at!=="tip"&&end>L;
+    total=Math.max(total,end);if(bad)over.push(it.name);
+    const x=CX+slot,y0=OY+ry*S,y=y0+CL*S;
+    const arm=slot?'<path d="M'+CX+' '+y0+' Q'+(CX+slot/2)+' '+(y0-12)+' '+x+' '+y0+'" fill="none" stroke="'+G+'" stroke-width="2.2"/>':"";
+    const btn=it.fixed?'':' data-move="'+it.id+'" role="button" tabindex="0" aria-label="'+it.name+'。いまは'+RING_JA[it.at]+'の輪。押すと付ける場所が変わります" style="cursor:pointer"';
+    o+='<g class="strand-attachment"'+btn+'>'+arm+shape(it,x,y,bad)+'</g>';
+  });
+  let r='';
+  for(let mm=0;mm<=total+4;mm+=10){const y=OY+mm*S,big=mm%50===0;r+='<line x1="'+(big?16:22)+'" y1="'+y+'" x2="30" y2="'+y+'" stroke="#b9ae9d"/>';if(big)r+='<text x="13" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5c5650">'+(mm/10)+'</text>';}
+  r+='<text x="30" y="14" text-anchor="middle" font-size="10" fill="#5c5650">cm</text><line x1="30" y1="'+OY+'" x2="30" y2="'+(OY+total*S)+'" stroke="#b9ae9d"/>';
+  const yE=OY+L*S;
+  r+='<line x1="46" y1="'+yE+'" x2="412" y2="'+yE+'" stroke="#b9ae9d" stroke-dasharray="4 4"/><text x="412" y="'+(yE-6)+'" text-anchor="end" font-size="11" fill="#5c5650">本体の先端</text>';
+  let b='<circle cx="'+CX+'" cy="'+(OY+2)+'" r="8" fill="none" stroke="'+G+'" stroke-width="3"/>';
+  const n=Math.max(5,Math.round(L/11)),pal=[c.m,c.s,c.m,c.a];
+  for(let i=0;i<n;i++){const y=OY+16+i*((L*S-26)/(n-1)),big=i===Math.min(n-1,Math.round((c.pos||6)/12*(n-1)));b+='<circle cx="'+CX+'" cy="'+y+'" r="'+(big?13:i%3===0?9:6.5)+'" fill="'+pal[i%4]+'" stroke="#00000022"/>';}
+  ["top","mid","tip"].forEach(k=>{const y=OY+ringY[k]*S;b+='<circle cx="'+CX+'" cy="'+y+'" r="6" fill="#fdfcf9" stroke="'+G+'" stroke-width="3"/><text x="'+(CX+(k==="mid"?16:-16))+'" y="'+(y+4)+'" text-anchor="'+(k==="mid"?"start":"end")+'" font-size="11" fill="#5c5650">'+RING_JA[k]+'</text>';});
+  hang3.info={total,over};
+  return '<svg viewBox="0 0 430 '+(OY+total*S+26)+'" role="img" aria-label="本体に物を付けた姿。実寸の比率"><g font-family="sans-serif">'+r+b+o+'</g></svg>';
+}
+// アタッチメント。価格・セット割・付けられる数は config.js で変えられる
 const ATT=[
-  {id:"key",t:"key",name:"キーリング",desc:"鍵を、バッグの中で迷子にしない。"},
-  {id:"whistle",t:"whistle",name:"ホイッスル",desc:"夜道のお守りに。"},
-  {id:"hand",t:"hand",name:"ハンドクリームホルダー",desc:"小さなチューブを、すぐ手の届く所に。"},
-  {id:"lip",t:"lip",name:"リップホルダー（2本目）",desc:"1本は本体に付属。色つきと保湿で使い分けに。"}
+  {id:"key",t:"key",name:"キーリング",desc:"先端に。バッグから引けば、鍵に手が届く。",len:75,w:26,at:"tip"},
+  {id:"whistle",t:"whistle",name:"ホイッスル",desc:"夜道のお守りに。",len:45,w:11,at:"mid"},
+  {id:"hand",t:"hand",name:"ハンドクリームホルダー",desc:"根本に。20mlのチューブが、本体の丈に収まる。",len:85,w:30,at:"top"},
+  {id:"lip",t:"lip",name:"リップホルダー（2本目）",desc:"1本は本体に付属。色つきと保湿で使い分けに。",len:70,w:13,at:"mid"}
 ];
-const cart={items:[],months:[]};
+const cart={items:[],months:[],pos:{}};
+const RINGS=["top","mid","tip"],RING_JA={top:"根本",mid:"中ほど",tip:"先端"};
+const posOf=id=>cart.pos[id]||ATT.find(x=>x.id===id).at;
+function moveItem(id){cart.pos[id]=RINGS[(RINGS.indexOf(posOf(id))+1)%3];render()}
 const yen=n=>"¥"+n.toLocaleString("ja-JP");
 const attCount=()=>cart.items.length+cart.months.length;
 function attTotal(){const p=cfg.attachPrices||{};return cart.items.reduce((a,id)=>a+(p[id]||0),0)+cart.months.length*(p.month||0)}
@@ -176,11 +219,13 @@ function toggleMonth(i){const k=cart.months.indexOf(i);if(k>=0)cart.months.splic
 function setPreset(items,months){cart.items=items.slice();cart.months=months.slice();render();$("attachFigure").scrollIntoView({behavior:"smooth",block:"nearest"})}
 function renderAttach(c,bonusLeft){
   const slots=cfg.attachSlots||4,n=attCount(),p=cfg.attachPrices||{},bd=cfg.attachFreeShip,total=attTotal(),body=cfg.plannedPrice,free=Boolean(bd&&n>=bd.count);
-  $("attachFigure").innerHTML=strand(c,bonusLeft,hangItems());
+  $("attachFigure").innerHTML=hang3(c,bonusLeft);
+  $("attachFigure").querySelectorAll("[data-move]").forEach(g=>{const f=()=>moveItem(g.dataset.move);g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+  {const i=hang3.info,cm=(i.total/10).toFixed(1);$("lenText").textContent=i.over.length?"全体の長さ 約"+cm+"cm。"+i.over.join("、")+"が、本体の先端より下に出ます。図の中で押して、付ける輪を変えてみてください。":"全体の長さ 約"+cm+"cm。根本と中ほどに付けた物は、本体の丈に収まっています。";$("lenText").classList.toggle("warn",i.over.length>0);}
   $("slotDots").innerHTML=Array.from({length:slots},(_,i)=>'<i class="'+(i<n?"on":"")+'"></i>').join("");
-  $("slotText").textContent=n===0?"輪は空いています。好きなものを足せます。":n<slots?"あと"+(slots-n)+"つ足せます。":"輪がいっぱいになりました。";
+  $("slotText").textContent=n===0?"3か所の輪が空いています。好きなものを足せます。":n<slots?"あと"+(slots-n)+"つ足せます。":"輪がいっぱいになりました。";
   $("bundleText").textContent=!bd?"":free?"送料が無料になりました。":"あと"+(bd.count-n)+"つ足すと、送料が無料になります。";
-  $("modalShip").textContent=free?"無料":"別途";
+  $("modalShip").textContent=free?"無料":"¥"+Number(cfg.shippingFee||0).toLocaleString("ja-JP");
   $("bundleBar").style.width=(bd?Math.min(100,n/bd.count*100):0)+"%";
   document.querySelectorAll("[data-att]").forEach(b=>{const on=cart.items.includes(b.dataset.att);b.setAttribute("aria-pressed",String(on));b.querySelector(".att-act").textContent=on?"外す":"＋ 足す";b.disabled=!on&&n>=slots});
   document.querySelectorAll("[data-attmonth]").forEach(b=>{const i=+b.dataset.attmonth,on=cart.months.includes(i);b.setAttribute("aria-pressed",String(on));b.disabled=!on&&n>=slots});
@@ -214,7 +259,8 @@ document.querySelectorAll("[data-idx]").forEach(b=>{let i=+b.dataset.idx; b.setA
 document.querySelectorAll("[data-bag]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.bag===bag)));
 $("stockBlock").hidden=!inventory;
 if(inventory){$("totalStock").textContent=inventory.bonusRemaining;$("totalStockLabel").textContent="はじまりの44本 残り";$("stockSub").textContent="ご注文数に連動";}
-if(cfg.enabled&&inventory&&inventory.accepting&&chosenAvailable){$("payment").disabled=false;$("payment").textContent="オンライン決済へ";$("checkoutStatus").textContent="次の画面で送料・合計金額を確認できます。";}else{$("payment").disabled=true;$("payment").textContent="決済サービス接続待ち";}
+$("modalShip").textContent=(cfg.attachFreeShip&&attCount()>=cfg.attachFreeShip.count)?"無料":"¥"+Number(cfg.shippingFee||0).toLocaleString("ja-JP");
+if(cfg.cartUrl){$("payment").disabled=false;$("payment").textContent="ご注文手続きへ";$("checkoutStatus").textContent="次の画面（STORES）で、色とアタッチメントをもう一度お選びください。";}else if(cfg.enabled&&inventory&&inventory.accepting&&chosenAvailable){$("payment").disabled=false;$("payment").textContent="オンライン決済へ";$("checkoutStatus").textContent="次の画面で送料・合計金額を確認できます。";}else{$("payment").disabled=true;$("payment").textContent="受付開始までお待ちください";}
 if(document.querySelector("[data-use='3']").getAttribute("aria-pressed")==="true") $("useVisual").style.background=chipBox(c);
 }
 colors.forEach((c,i)=>{const b=document.createElement("button");b.className="swatch";b.dataset.idx=i;b.type="button";b.setAttribute("aria-label",c.en+" "+c.ja);b.innerHTML='<span class="swatch-ring"><span class="gem" style="--gem:'+c.hex+';background:'+chip(c)+'"></span></span><span>'+c.mo+'<br>'+c.ti+'</span><span class="swatch-count"></span>';b.addEventListener("click",()=>{idx=i;render()});$("swatches").append(b)});
@@ -232,11 +278,11 @@ $("share").addEventListener("click",async()=>{let url=new URL(location.href);url
 $("menu").addEventListener("click",()=>{let open=$("menu").getAttribute("aria-expanded")==="true";$("menu").setAttribute("aria-expanded",String(!open));$("nav").classList.toggle("open",!open)});
 $("nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false")}));
 $("useTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const [copy,cls,alt]=useContent[+b.dataset.use];$("useCopy").textContent=copy;$("useVisual").className="use-visual "+cls;$("useVisual").setAttribute("aria-label",alt);$("useVisual").style.background=cls==="bonus"?chipBox(colors[idx]):"";$("useTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));}));
-$("legalBtn").onclick=()=>{$("policyTitle").textContent="特定商取引法に基づく表記（準備中）";$("policyText").innerHTML="<p>販売事業者・所在地・連絡先・販売価格・送料・支払方法・引渡時期（ご注文から約4〜6週間）・返品条件（受注生産のためお客様都合の返品不可）は、受付開始に先立って正式に掲載します。現在は販売を行っていません。</p>";openDialog($("policy"))};
-$("privacyBtn").onclick=()=>{$("policyTitle").textContent="プライバシーについて";$("policyText").innerHTML="<p>この確認版では、氏名・配送先・カード情報等を収集しません。実際の販売時の個人情報取扱いは、受付開始前に正式にご案内します。</p>";openDialog($("policy"))};
+$("legalBtn").onclick=()=>{$("policyTitle").textContent="特定商取引法に基づく表記";$("policyText").innerHTML="<dl class=\"legal-list\"><div><dt>販売業者</dt><dd>合同会社Uribo（うりぼラボ）</dd></div><div><dt>運営責任者</dt><dd>代表社員　藤原　寛</dd></div><div><dt>所在地</dt><dd>〒892-0802　鹿児島県鹿児島市清水町12-15　ロイヤルハイツ清水102号室</dd></div><div><dt>電話番号</dt><dd>070-8482-5454（平日10時〜16時）</dd></div><div><dt>メールアドレス</dt><dd>info@urilabo.com</dd></div><div><dt>販売価格</dt><dd>各商品のページに税込価格で表示しています（バッグチャーム 4,400円、アタッチメント 1つ1,100円）。</dd></div><div><dt>商品代金以外の必要料金</dt><dd>送料 全国一律800円。アタッチメントを3つ足すと無料です。</dd></div><div><dt>お支払い方法</dt><dd>クレジットカードほか、ご注文画面に表示される方法からお選びいただけます。</dd></div><div><dt>お支払い時期</dt><dd>ご注文時にお支払いが確定します。</dd></div><div><dt>商品の引渡時期</dt><dd>受注生産のため、ご注文から約4〜6週間でお届けします。</dd></div><div><dt>返品・キャンセル</dt><dd>受注生産のため、お客様のご都合による返品・キャンセルはお受けできません。色の変更は、ご注文から3日以内にご連絡いただければ承ります。</dd></div><div><dt>不良品の対応</dt><dd>届いた品に不良があった場合は、到着後7日以内に上記の連絡先へお知らせください。送料は当方の負担で、交換または返金いたします。</dd></div></dl>";openDialog($("policy"))};
+$("privacyBtn").onclick=()=>{$("policyTitle").textContent="プライバシーについて";$("policyText").innerHTML="<p>このページでは、お名前・お届け先・カード情報をお預かりしません。ご注文の際にご入力いただく情報は、決済とお届けを受け持つ STORES のしくみでお預かりし、商品の制作・発送・ご連絡のためだけに使います。</p>";openDialog($("policy"))};
 async function syncInventory(){if(!cfg.enabled)return;try{const res=await fetch(cfg.inventoryEndpoint,{cache:"no-store"});if(!res.ok)throw Error();const v=await res.json();if(!Number.isInteger(v.bonusRemaining)||v.bonusRemaining<0||typeof v.accepting!=="boolean"||!colors.every(c=>Number.isInteger(v.colors?.[c.id])&&v.colors[c.id]>=0))throw Error();inventory=v;if(!v.colors[colors[idx].id]){const i=colors.findIndex(c=>v.colors[c.id]>0);if(i>=0)idx=i;}render()}catch{inventory=null;render();$("stockStatus").textContent="受付状況を確認できません。しばらくしてから再度お試しください。"}}
-$("payment").addEventListener("click",async()=>{if(!cfg.enabled||!inventory)return;const p=$("payment");p.disabled=true;p.textContent="確認中…";try{const res=await fetch(cfg.checkoutEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({color:colors[idx].id,quantity:1,attachments:cart.items,monthCharms:cart.months.map(i=>colors[i].id)})});if(!res.ok)throw Error();const j=await res.json();const u=new URL(j.checkoutUrl);if(u.protocol!=="https:")throw Error();location.assign(u.href);}catch{$("checkoutStatus").textContent="決済の準備ができませんでした。受付状況を確認し直します。";await syncInventory();}});
-if(cfg.launchDate)$("launchDate").textContent=cfg.launchDate;if(cfg.leadTime){$("deliveryDate").textContent=cfg.leadTime;$("modalDelivery").textContent=cfg.leadTime;}if(cfg.shipping)$("shipping").textContent=cfg.shipping;
+$("payment").addEventListener("click",async()=>{if(cfg.cartUrl){try{const u=new URL(cfg.cartUrl);if(u.protocol==="https:")location.assign(u.href);}catch{}return;}if(!cfg.enabled||!inventory)return;const p=$("payment");p.disabled=true;p.textContent="確認中…";try{const res=await fetch(cfg.checkoutEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({color:colors[idx].id,quantity:1,attachments:cart.items,monthCharms:cart.months.map(i=>colors[i].id)})});if(!res.ok)throw Error();const j=await res.json();const u=new URL(j.checkoutUrl);if(u.protocol!=="https:")throw Error();location.assign(u.href);}catch{$("checkoutStatus").textContent="決済の準備ができませんでした。受付状況を確認し直します。";await syncInventory();}});
+if(cfg.launchDate)$("launchDate").textContent=cfg.launchDate;else if(cfg.cartUrl)$("launchDate").textContent="受付中";if(cfg.cartUrl)$("orderNote").textContent="お支払いと配送先の入力は、次の画面（STORES）で行います。";if(cfg.leadTime){$("deliveryDate").textContent=cfg.leadTime;$("modalDelivery").textContent=cfg.leadTime;}if(cfg.shipping)$("shipping").textContent=cfg.shipping;
 render();syncInventory();if(cfg.enabled)setInterval(syncInventory,30000);
 
 (()=>{const bar=$("stickyOrder"),mark=$("collection");const check=()=>{bar.hidden=mark.getBoundingClientRect().top>innerHeight*0.6};addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check()})();
