@@ -66,6 +66,12 @@
 .sd-root .sd-credit { margin: 10px auto 0; text-align: center; font-size: 16px; }
 .sd-kyozai-logo { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
 .sd-resource-panel { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(220px, 300px); }
+.sd-qrs { padding-block: 18px 0; }
+.sd-qr { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; border: 1px solid var(--sd-line); border-radius: 16px; padding: 18px 30px; }
+.sd-qr figure { margin: 0; text-align: center; }
+.sd-qr img { display: block; width: 120px; height: 120px; background: #fff; }
+.sd-qr figcaption { font-size: 15px; font-weight: 700; margin-top: 4px; }
+.sd-root .sd-qr p { flex: 1 1 200px; font-size: 17px; }
 .sd-urgent { padding-block: 18px 0; }
 .sd-urgent-panel { background: var(--sd-cream); border-left: 4px solid var(--sd-salmon); border-radius: 12px; padding: 19px 26px 15px; }
 .sd-urgent-panel p { font-size: 17px; }
@@ -118,6 +124,6 @@
   .sd-root .sd-btn-primary { font-size: 17px; }
 }
 
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/zenmarugothic-500-smaho.woff2?v=20270101b) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/zenmarugothic-500-smaho.woff2?v=20270101c) format("woff2"); }
 
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/zenmarugothic-700-smaho.woff2?v=20270101b) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/zenmarugothic-700-smaho.woff2?v=20270101c) format("woff2"); }
