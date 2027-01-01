@@ -699,8 +699,8 @@ def build_guide_page():
          "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer"]}},
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "うりぼラボ", "item": "https://urilabo.com/"},
-            {"@type": "ListItem", "position": 2, "name": "スマホトラブル相談", "item": "https://urilabo.com/smaho/soudan/"},
-            {"@type": "ListItem", "position": 3, "name": "支援者・先生のための教材", "item": "https://urilabo.com/smaho/soudan/kyozai/"},
+            {"@type": "ListItem", "position": 2, "name": "うりぼのスマホ相談室", "item": "https://urilabo.com/smaho/"},
+            {"@type": "ListItem", "position": 3, "name": "教える（支援者・先生のための教材）", "item": "https://urilabo.com/smaho/soudan/kyozai/"},
             {"@type": "ListItem", "position": 4, "name": "教材の解説", "item": url}]},
         {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "ja", "mainEntity": qa}]}, ensure_ascii=False, separators=(',', ':'))
     easy = ('<template data-easy-sum><p class="ej-label">このページのかんたん版</p>'
