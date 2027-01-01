@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","LearningResource"],"@id":"https://urilabo.com/smaho/sim/#app","url":"https://urilabo.com/smaho/sim/","name":"うりぼのスマホ","description":"うりぼのスマホを動かして、偽のSMS、ゲームの課金、SNSでのお金の要求など10の事例を画面の中で練習できます。どこで止まれば被害がいくらで済むかを最後に確かめます。支援者や先生が、本人と一緒に使う無料の教材です。登録はいりません。","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"learningResourceType":"シミュレーション","educationalUse":"練習","audience":{"@type":"EducationalAudience","educationalRole":"支援者・教員"},"datePublished":"2027-01-01","dateModified":"2027-01-01","publisher":{"@id":"https://urilabo.com/about/#uribo-llc"},"isPartOf":[{"@type":"WebSite","@id":"https://urilabo.com/#website"},{"@type":"WebPage","@id":"https://urilabo.com/smaho/#page","name":"うりぼのスマホ相談室","url":"https://urilabo.com/smaho/"}],"author":{"@id":"https://urilabo.com/about/#fujiwara-hiroshi"},"hasPart":{"@type":"ItemList","name":"練習できる事例","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"警察庁を名乗るSMS","description":"アプリを入れるように言われる"},{"@type":"ListItem","position":2,"name":"宅配の不在のお知らせ","description":"リンクの先でパスワードを聞かれる"},{"@type":"ListItem","position":3,"name":"ゲームの課金","description":"「あと1回」が止まらない"},{"@type":"ListItem","position":4,"name":"「当選しました」","description":"送料だけ、と言ってカード番号を聞かれる"},{"@type":"ListItem","position":5,"name":"SNSで知り合った人","description":"「すぐ返す」「だれにも言わないで」"},{"@type":"ListItem","position":6,"name":"「初回無料」のお試し","description":"小さい字に、2回目からの金額"},{"@type":"ListItem","position":7,"name":"「写真を送って」","description":"送ったあとで、お金を求められる"},{"@type":"ListItem","position":8,"name":"「請求をチャラにする」","description":"口座やスマホを渡すように言われる"},{"@type":"ListItem","position":9,"name":"大人向けサイトの請求","description":"押しただけで「登録完了」と出る"},{"@type":"ListItem","position":10,"name":"「ウイルスが見つかりました」","description":"画面の番号に電話をさせる"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"うりぼラボ","item":"https://urilabo.com/"},{"@type":"ListItem","position":2,"name":"うりぼのスマホ相談室","item":"https://urilabo.com/smaho/"},{"@type":"ListItem","position":3,"name":"練習する（うりぼのスマホ）","item":"https://urilabo.com/smaho/sim/"}]}]}</script>
 <style>
-@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(/fonts/zenmarugothic-500-sim.woff2?v=20270101b) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(/fonts/zenmarugothic-700-sim.woff2?v=20270101b) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(/fonts/zenmarugothic-500-sim.woff2?v=20270102a) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(/fonts/zenmarugothic-700-sim.woff2?v=20270102a) format("woff2")}
 /* 誰が：支援者・先生が、スマホかタブレットで本人と一緒に使う。主役：画面の中のスマホ。書体 Zen Maru Gothic、主色こげ茶、差し色は黄 */
 :root{--ink:#331700;--sub:#6b5344;--line:#e3d5c2;--bg:#fff;--soft:#fbf6ee;--yellow:#f5c400;--mark:#fff1b8;--red:#b3261e;--green:#1f6b3a;--phone:#2a1a10}
 @media (prefers-color-scheme:dark){:root{--ink:#f6ece0;--sub:#cdbba8;--line:#5a4636;--bg:#1d140e;--soft:#2a1d14;--mark:#4a3d10;--red:#ff8a80;--green:#8fd6a5;--phone:#000}}
@@ -251,10 +251,10 @@ const CASES=[
  st:[
  {s:sms('NPA','【警察庁】あなたの口座が犯罪に使われています。本日中に、詐欺対策アプリを入れてください。'+L),act:'リンクを押す',now:'被害はありません。SMSは消さずに、画面の写真を残します。'},
  {s:web('npa-●●●.example','<h3>警察庁　詐欺対策アプリ</h3><p>あなたのスマホを守るため、下のボタンからアプリを入れてください。</p><div class="fbtn tap b">アプリを入れる</div>'),act:'アプリを入れる',now:'ページを閉じれば、アプリは入りません。被害はありません。'},
- {s:web('npa-●●●.example','<div class="warn flash"><h3>許可が必要です</h3>このアプリに、画面の操作を許可してください</div><p style="margin-top:12px">「許可」を押すと、設定が完了します。</p><div class="fbtn tap">許可する</div>'),act:'「許可する」を押す',now:'アプリは入りましたが、操作の許可は出していません。アプリを消して、だれかに見せます。'}],
+ {s:web('npa-●●●.example','<div class="warn flash"><h3>許可が必要です</h3>このアプリに、画面の操作を許可してください</div><p style="margin-top:12px">「許可」を押すと、設定が完了します。</p><div class="fbtn tap">許可する</div>'),act:'「許可する」を押す',now:'アプリは入りましたが、操作の許可は出していません。通信を切って（機内モード）、だれかに見せます。'}],
  end:'スマホを、外から操作されるおそれがあります。銀行のアプリやパスワードを見られることがあります。',
  sign:'警察庁が、SMSでアプリを入れるように求めることはありません。アプリは App Store か Google Play から入れます。',
- todo:'通信を切ります（機内モード）。入れたアプリを消します。スマホで銀行を使っているなら、銀行に連絡します。',tel:['警察相談 #9110','銀行']},
+ todo:'通信を切ります（機内モードにして、Wi-Fiも切ります）。別の電話から、警察に相談します。スマホで銀行を使っているなら、銀行にも連絡します。アプリを消すのは、相談先に聞いてからにします。',tel:['警察相談 #9110','銀行']},
 {t:'宅配の不在のお知らせ',n:['メッセージ','宅配便','お荷物をお届けしましたが、不在のため持ち帰りました。'],k:'リンクの先でパスワードを聞かれる',intro:'うりぼのスマホに、宅配便を名乗るSMSが届きました。荷物を頼んだ覚えは、あるような、ないような。',tag:'アカウント乗っ取り<br>確定かも？？',src:'警察庁、NTTドコモ「万が一被害に遭ったら」、山口県',cls:'crime',line:'うりぼは、だまされた側です。にせのページでパスワードを取るのは、犯罪です。',f:[['荷物が届くから安心','荷物、気になるよね。でも、あのページは宅配の会社のものではありません。パスワードを、今すぐ変えましょうね。'],['ちょっと変だと思った','その「変だな」が、いちばん大事です。次は、そこで止まりましょうね。']],
  st:[
  {s:sms('宅配便','お荷物をお届けしましたが、不在のため持ち帰りました。下記よりご確認ください。'+L),act:'リンクを押す',now:'ひらいただけなら、被害はありません。ページを閉じます。荷物のことは、自分で公式のアプリを開いて確かめます。'},
@@ -303,7 +303,7 @@ const CASES=[
  end:'払うほど、次を求められます。悪いのは、おどした相手です。',
  sign:'「だれにも見せない」「だれにも言わないで」と言います。',
  todo:'お金は払いません。一度払っても、何度も求められます。やりとりを消さずに残して、警察に相談します。',tel:['身の危険は 110','警察相談 #9110','うりぼのスマホ相談室']},
-{t:'「請求をチャラにする」',n:['SNS','たかし','この前の請求、払えないんでしょ'],k:'口座やスマホを渡すように言われる',intro:'うりぼは、払えない請求のことで困っていました。そこへ、知り合いから連絡が来ました。',tag:'口座の悪用<br>確定かも？？',src:'金融庁、大阪府警察、イオン銀行、PayPay銀行',cls:'crime',line:'ここだけは、ちがいます。口座やスマホを人に渡すと、うりぼが罪に問われることがあります。',f:[['請求が消えて、ほっとした','ほっとしたかったんだね。でも、口座やスマホを人に渡すのは、犯罪になります。ここは、気持ちで決めてよい所ではありません。今から、銀行と警察に連絡しましょうね。'],['まずいことをした気がする','その気持ちは、合っています。自分から相談すれば、ここで止められます。今から、銀行と警察に連絡しましょうね。']],
+{t:'「請求をチャラにする」',n:['SNS','たかし','この前の請求、払えないんでしょ'],k:'口座やスマホを渡すように言われる',intro:'うりぼは、払えない請求のことで困っていました。そこへ、知り合いから連絡が来ました。',tag:'口座の悪用<br>確定かも？？',src:'金融庁、大阪府警察、イオン銀行、PayPay銀行',cls:'crime',line:'ここだけは、ちがいます。口座やスマホを人に渡すと、うりぼが罪に問われることがあります。',f:[['請求が消えて、ほっとした','ほっとしたかったんだね。でも、口座やスマホを人に渡すと、罪に問われることがあります。ここは、気持ちで決めてよい所ではありません。今から、銀行と警察に連絡しましょうね。'],['まずいことをした気がする','その気持ちは、合っています。自分から相談すれば、ここで止められます。今から、銀行と警察に連絡しましょうね。']],
  st:[
  {s:chat('たかし','この前の請求、払えないんでしょ','チャラにする方法があるよ','使ってない口座のカードを、送ってくれるだけでいい'),act:'キャッシュカードを送る',now:'何も渡していません。断って、だれかに話します。'},
  {s:chat('たかし','>送ったよ','助かった。暗証番号も教えて','これで請求は消えるから'),act:'暗証番号を教える',now:'カードを渡しました。すぐ銀行に電話して、口座を止めます。'},

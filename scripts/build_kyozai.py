@@ -774,7 +774,7 @@ def build_guide_page():
 </main>
 <footer><div class="wrap">
 <p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：合同会社Uribo（代表社員 藤原寛）<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
-<p><a href="/">うりぼラボ</a>／<a href="/smaho/soudan/">うりぼのスマホ相談室</a>／<a href="/smaho/soudan/kyozai/">支援者・先生のための教材</a>／<a href="/smaho/privacy.html">プライバシーポリシー</a>／<a href="/about/">基本情報</a>／<a href="/base/">うりぼベース玉里・うりぼベース清水（グループホーム）</a>／<a href="/uribo/">合同会社Uribo</a></p>
+<p><a href="/">うりぼラボ</a>／<a href="/smaho/">うりぼのスマホ相談室（入口）</a>／<a href="/smaho/soudan/">相談する</a>／<a href="/smaho/about/">私たちについて</a>／<a href="/smaho/soudan/kyozai/">支援者・先生のための教材</a>／<a href="/smaho/privacy.html">プライバシーポリシー</a>／<a href="/about/">基本情報</a>／<a href="/base/">うりぼベース玉里・うりぼベース清水（グループホーム）</a>／<a href="/uribo/">合同会社Uribo</a></p>
 {banner}
 </div></footer>
 <nav class="dock" aria-label="教材を見る"><a href="/smaho/soudan/kyozai/#list">教材の一覧</a><a class="p" href="{line}" target="_blank" rel="noopener">LINEで相談する</a></nav>
