@@ -677,16 +677,32 @@ def build_guide_page():
         secs.append(f'<details data-easy-hide class="kz" id="{sid}"><summary><span class="k">教材{no}</span><b>{t}</b><span class="goal">目標：{pr["goal"]}</span></summary><div class="kzb">{b}'
                     f'<p class="glinks"><a class="dl" href="../pdf/{sheet}.pdf">教材{no}のPDFを開く</a> '
                     f'<a class="dl sub" href="../pdf/{slug}.pdf">手引きを印刷する（PDF）</a></p></div></details>')
+    # 各教材の「聞かれやすいこと」の表を、検索とAI向けの質問と答え（FAQPage）にも入れる。文面は表と同じ
+    strip = lambda x: html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
+    qa, seen = [], set()
+    for sec in secs:
+        for tb in re.findall(r'<tr><th>質問</th><th>答え方</th></tr>(.*?)</table>', sec, re.S):
+            for q, a in re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', tb, re.S):
+                q, a = strip(q), strip(a)
+                if q and a and q not in seen:
+                    seen.add(q); qa.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+    org = {"@id": "https://urilabo.com/about/#uribo-llc"}
+    aud = {"@type": "EducationalAudience", "educationalRole": "障がいのある人の支援者・先生・ご家族"}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "@id": url + "#page", "url": url, "headline": title, "description": desc, "inLanguage": "ja",
+        {"@type": "Article", "@id": url + "#page", "url": url, "mainEntityOfPage": url, "headline": title, "description": desc, "inLanguage": "ja",
          "datePublished": "2027-01-01", "dateModified": "2027-01-01",
-         "author": {"@id": "https://urilabo.com/about/#uribo-llc"}, "publisher": {"@id": "https://urilabo.com/about/#uribo-llc"},
-         "isPartOf": {"@type": "WebSite", "@id": "https://urilabo.com/#website"}},
-        {"@type": "BreadcrumbList", "itemListElement": [
+         "image": {"@type": "ImageObject", "url": "https://urilabo.com/smaho/soudan/kyozai/ogp.png", "width": 1200, "height": 630},
+         "author": org, "publisher": org, "audience": aud, "isAccessibleForFree": True,
+         "about": "障がいのある人のスマホトラブルの予防と対応",
+         "isPartOf": {"@type": "CollectionPage", "@id": "https://urilabo.com/smaho/soudan/kyozai/#page", "name": "支援者・先生のためのスマホトラブル教材", "url": "https://urilabo.com/smaho/soudan/kyozai/"},
+         "breadcrumb": {"@id": url + "#breadcrumb"},
+         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer"]}},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "うりぼラボ", "item": "https://urilabo.com/"},
             {"@type": "ListItem", "position": 2, "name": "スマホトラブル相談", "item": "https://urilabo.com/smaho/soudan/"},
             {"@type": "ListItem", "position": 3, "name": "支援者・先生のための教材", "item": "https://urilabo.com/smaho/soudan/kyozai/"},
-            {"@type": "ListItem", "position": 4, "name": "教材の解説", "item": url}]}]}, ensure_ascii=False, separators=(',', ':'))
+            {"@type": "ListItem", "position": 4, "name": "教材の解説", "item": url}]},
+        {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "ja", "mainEntity": qa}]}, ensure_ascii=False, separators=(',', ':'))
     easy = ('<template data-easy-sum><p class="ej-label">このページのかんたん版</p>'
             '<p class="ej-title" role="heading" aria-level="2"><ruby>教材<rt>きょうざい</rt></ruby>の<ruby>解説<rt>かいせつ</rt></ruby></p>'
             '<p>このページは、<ruby>支援者<rt>しえんしゃ</rt></ruby>や先生が読むページです。<br>教材の紙を、どう<ruby>説明<rt>せつめい</rt></ruby>すればよいかを書いています。<br>じっさいに起きたトラブルも書いています。</p>'

@@ -1,5 +1,5 @@
 # うりぼラボ — urilabo.com
-# AI検索（ChatGPT検索・ユーザー参照）と GPTBot（学習用収集）をすべて許可（2026年11月23日に方針変更）。
+# AI検索（ChatGPT・Claude・Perplexity・Gemini・Apple・Bing）と学習用の収集をすべて許可（2026年11月23日に方針変更、2027年1月1日に名前を書き足し）。
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -8,6 +8,30 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: *
