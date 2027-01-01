@@ -1,7 +1,7 @@
 name: update-news
 
 # note と inoya.tokyo/history/ の最新を取得し、index.html の「最新の動き」帯を自動更新する。
-# 相談室と教材のページの「最新の動き」の1行と、「今月の確かめごと」の月の印も、ここで合わせる。
+# スマホ相談室の「私たちについて」の「最新の動き」の1行と、入口ページの「今月の確かめごと」の月の印も、ここで合わせる。
 on:
   schedule:
     - cron: "17 */6 * * *"   # 6時間ごと（UTC）
@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          FILES="index.html smaho/soudan/index.html smaho/soudan/kyozai/index.html"
+          FILES="index.html smaho/index.html smaho/about/index.html"
           if git diff --quiet -- $FILES; then
             echo "no change"; exit 0
           fi

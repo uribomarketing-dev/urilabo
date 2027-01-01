@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","LearningResource"],"@id":"https://urilabo.com/smaho/sim/#app","url":"https://urilabo.com/smaho/sim/","name":"うりぼのスマホ","description":"うりぼのスマホを動かして、偽のSMS、ゲームの課金、SNSでのお金の要求など10の事例を画面の中で練習できます。どこで止まれば被害がいくらで済むかを最後に確かめます。支援者や先生が、本人と一緒に使う無料の教材です。登録はいりません。","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"learningResourceType":"シミュレーション","educationalUse":"練習","audience":{"@type":"EducationalAudience","educationalRole":"支援者・教員"},"datePublished":"2027-01-01","dateModified":"2027-01-01","publisher":{"@type":"Organization","name":"合同会社Uribo","url":"https://urilabo.com/"},"isPartOf":{"@type":"WebPage","@id":"https://urilabo.com/smaho/soudan/kyozai/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"うりぼラボ","item":"https://urilabo.com/"},{"@type":"ListItem","position":2,"name":"うりぼのスマホ相談室","item":"https://urilabo.com/smaho/soudan/"},{"@type":"ListItem","position":3,"name":"うりぼのスマホ","item":"https://urilabo.com/smaho/sim/"}]}]}</script>
 <style>
-@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(/fonts/zenmarugothic-500-sim.woff2?v=20270101a) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(/fonts/zenmarugothic-700-sim.woff2?v=20270101a) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(/fonts/zenmarugothic-500-sim.woff2?v=20270101b) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(/fonts/zenmarugothic-700-sim.woff2?v=20270101b) format("woff2")}
 /* 誰が：支援者・先生が、スマホかタブレットで本人と一緒に使う。主役：画面の中のスマホ。書体 Zen Maru Gothic、主色こげ茶、差し色は黄 */
 :root{--ink:#331700;--sub:#6b5344;--line:#e3d5c2;--bg:#fff;--soft:#fbf6ee;--yellow:#f5c400;--mark:#fff1b8;--red:#b3261e;--green:#1f6b3a;--phone:#2a1a10}
 @media (prefers-color-scheme:dark){:root{--ink:#f6ece0;--sub:#cdbba8;--line:#5a4636;--bg:#1d140e;--soft:#2a1d14;--mark:#4a3d10;--red:#ff8a80;--green:#8fd6a5;--phone:#000}}
@@ -39,6 +39,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<nav class="rooms" aria-label="うりぼのスマホ相談室の中"><a href="/smaho/">入口</a><a href="/smaho/soudan/">相談する</a><a href="/smaho/sim/" aria-current="page">練習する</a><a href="/smaho/soudan/kyozai/">教える</a><a href="/smaho/about/">私たち</a></nav>
+<style>.rooms{display:flex;gap:4px;overflow-x:auto;padding:8px 8px;border-bottom:1px solid var(--line);font-size:.84rem;font-weight:700;white-space:nowrap}.rooms a{flex:none;padding:6px 9px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:36px;line-height:1.5}.rooms a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}@media(min-width:760px){.rooms{justify-content:center}}</style>
 <div class="wrap">
 
 <style>
@@ -51,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hd img{width:92px;height:auto;display:block}
 </style>
 <header>
-<div class="hd"><div><p class="brand"><a href="/smaho/soudan/">うりぼのスマホ相談室</a>　／　<a href="/smaho/soudan/kyozai/">教材</a></p>
+<div class="hd"><div><p class="brand"><a href="/smaho/">うりぼのスマホ相談室</a>　練習する</p>
 <h1>うりぼのスマホ</h1></div><img src="uribo-phone.webp" width="439" height="480" alt="スマホを見ているうりぼ"></div>
 <p class="lead">これは、うりぼのスマホです。あやしい画面が次々に届きます。うりぼの代わりに、あなたが動かしてください。どこで止まれば被害がいくらで済むかを、最後に確かめます。</p>
 <p class="note">ここに出る画面は、全部つくりものです。名前と金額は例です。国民生活センターや警察庁などが注意を呼びかけている手口を、よくある流れにまとめました。</p>
@@ -229,7 +231,7 @@ footer p{margin:0 0 6px}
 <p>うりぼのスマホ相談室は、LINEで毎日9:00から17:00に受け付けています。相談は無料です。</p>
 <p>運営：合同会社Uribo（鹿児島市でグループホーム「うりぼベース玉里」「うりぼベース清水」と、就労継続支援B型作業所「うりぼラボ」を運営しています）</p>
 <p>私たちは、HOUSE OF INOYA の一員です。</p>
-<p><a href="/smaho/soudan/">うりぼのスマホ相談室</a>　<a href="/smaho/soudan/kyozai/">支援者・先生のための教材</a>　<a href="/">うりぼラボ</a>　<a href="/base/">うりぼベース玉里・うりぼベース清水</a></p>
+<p><a href="/smaho/">うりぼのスマホ相談室（入口）</a>　<a href="/smaho/about/">私たちについて</a>　<a href="/">うりぼラボ</a>　<a href="/base/">うりぼベース玉里・うりぼベース清水</a></p>
 </footer>
 </div>
 

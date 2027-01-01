@@ -17,10 +17,12 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 
 トップの「最新の動き」と「うりぼラボの歩み」は scripts/update_news.py が自動で書き換えます。手では直しません。
 
-相談室（smaho/soudan/）と教材（smaho/soudan/kyozai/）のページも、次の3つが自動で変わります。
+スマホのページは、入口（smaho/）から「相談する（smaho/soudan/）」「練習する（smaho/sim/）」「教える（smaho/soudan/kyozai/ と、その解説 guide/）」に分かれます。会社の紹介、「はじめに」、「あのね」の開発の話、事業所の一覧は「私たちについて（smaho/about/）」にまとめ、ほかのページには置きません。「あのね」の説明は smaho/anone/ にあります。どのページも、いちばん上に5つの部屋の並び（.rooms）を出します。1ページに見せる話は4つまでにし、それ以外は「もっと知りたいとき」の中にたたみます。
+
+スマホのページでは、次の3つが自動で変わります（「最新の動き」は smaho/about/、「今月の確かめごと」は smaho/ に出ます）。
 
 - 「最新の動き」の1行 … scripts/update_news.py が、トップの帯と一緒に書き換えます。
-- 「今月の確かめごと」… 12か月分の文面は scripts/season_data.py にあります。scripts/update_season.py が毎日、今月の分に印を付けます。文面を変えたときは `python3 scripts/update_season.py --rebuild` を動かし、書体（scripts/build_soudan_font.py と scripts/build_kyozai_font.py）も作り直して、ページの書体の ?v=… を新しくします。
+- 「今月の確かめごと」… 12か月分の文面は scripts/season_data.py にあります。scripts/update_season.py が毎日、今月の分に印を付けます。文面を変えたときは `python3 scripts/update_season.py --rebuild` を動かし、書体（scripts/build_soudan_font.py。入口・相談する・私たちについての3ページ分）も作り直して、ページの書体の ?v=… を新しくします。
 - 更新日 … 構造化データの dateModified と本文の「更新日」は、deploy のときに scripts/update_modified.py が、そのページを最後に直した日にそろえます。手では直しません。
 
 「うりぼのスマホ」（smaho/sim/、スマホトラブルの練習シミュレーター）は1つのファイルでできています。事例の文面は smaho/sim/index.html の中の CASES にあります。文面を変えたら `python3 scripts/build_sim_font.py <Medium> <Bold>` で書体を作り直し、ページの woff2 の ?v=… を新しくします。「やること」の文は、公的機関の案内で確かめた内容だけを書きます（もとにした情報は、事例ごとの src に書く）。
