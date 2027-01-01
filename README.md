@@ -72,3 +72,4 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 - /smaho/sim/ の事例一覧は、スクリプトを動かさない検索やAIにも読めるよう、HTMLにも同じ内容を書いてある（ul#caselist と、構造化データの hasPart）。CASES の題や副題を変えたら、この2か所も同じ文に直す。
 - サイト共通の案内リンク「スマホ見守りサービス」は入口（/smaho/）へ。「あのね」と書いてあるリンクだけ /smaho/anone/ へ。
 - llms.txt を直したら `python3 scripts/build_llms_full.py` で llms-full.txt を作り直す。
+- /smaho/sim/ の「本物のこともあります」（裁判所の特別送達、携帯会社のSMS、カード会社の確認、認証番号、無料のあとの請求）は、法務省・国民生活センター・NTTドコモ・JCB・山口県の案内で確かめた内容だけを書いている。足すときも、公式の案内で確かめてから。
