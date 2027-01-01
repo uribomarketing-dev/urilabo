@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""相談室と教材のページの「今月の確かめごと」を、今月（日本時間）の分に合わせる。
+"""スマホ相談室の入口ページ（smaho/index.html）の「今月の確かめごと」を、今月（日本時間）の分に合わせる。
 
   python3 scripts/update_season.py            … 今月の印（class="on"・見出しの月）だけを合わせる。毎日の自動更新で動く
   python3 scripts/update_season.py --rebuild  … scripts/season_data.py の12か月分から、ブロックの中身ごと作り直す
@@ -12,7 +12,7 @@ import html, os, re, sys, pathlib
 from datetime import datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["smaho/soudan/index.html", "smaho/soudan/kyozai/index.html"]
+PAGES = ["smaho/index.html"]
 E = html.escape
 
 

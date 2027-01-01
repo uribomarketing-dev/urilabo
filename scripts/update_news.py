@@ -4,7 +4,7 @@
 更新対象（index.html 内のマーカーの間だけ書き換える）
   <!--NEWS:START-->…<!--NEWS:END-->        上部「最新の動き」帯（プレスリリース最新1件＋note最新1件）
   <!--HISTORY:START-->…<!--HISTORY:END-->  「うりぼラボの歩み」（ラボ関連のプレスリリース最新6件）
-相談室と教材のページ（SUBPAGES）の <!--NEWS:START-->…<!--NEWS:END--> にも、プレスリリース最新1件を1行で入れる。
+スマホ相談室の「私たちについて」のページ（SUBPAGES）の <!--NEWS:START-->…<!--NEWS:END--> にも、プレスリリース最新1件を1行で入れる。
 
 - 標準ライブラリのみ。取得・解析に失敗したブロックは現状維持（壊れた表示を出さない）。
 - リンク先は inoya.tokyo/history/ と note.com/inovision/ のURLだけ許可する。
@@ -23,7 +23,7 @@ ALLOWED_PRESS = "https://inoya.tokyo/history/"
 ALLOWED_NOTE = "https://note.com/inovision/"
 LAB_KEYWORD = "ラボ"      # タイトル・要約にこの語を含むリリースを「ラボ関連」とみなす
 LAB_COUNT = 6
-SUBPAGES = ["smaho/soudan/index.html", "smaho/soudan/kyozai/index.html"]
+SUBPAGES = ["smaho/about/index.html"]
 INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 JST = timezone(timedelta(hours=9))
 E = html.escape
