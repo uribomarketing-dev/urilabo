@@ -23,6 +23,8 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 - 「今月の確かめごと」… 12か月分の文面は scripts/season_data.py にあります。scripts/update_season.py が毎日、今月の分に印を付けます。文面を変えたときは `python3 scripts/update_season.py --rebuild` を動かし、書体（scripts/build_soudan_font.py と scripts/build_kyozai_font.py）も作り直して、ページの書体の ?v=… を新しくします。
 - 更新日 … 構造化データの dateModified と本文の「更新日」は、deploy のときに scripts/update_modified.py が、そのページを最後に直した日にそろえます。手では直しません。
 
+「うりぼのスマホ」（smaho/sim/、スマホトラブルの練習シミュレーター）は1つのファイルでできています。事例の文面は smaho/sim/index.html の中の CASES にあります。文面を変えたら `python3 scripts/build_sim_font.py <Medium> <Bold>` で書体を作り直し、ページの woff2 の ?v=… を新しくします。「やること」の文は、公的機関の案内で確かめた内容だけを書きます（もとにした情報は、事例ごとの src に書く）。
+
 ## 事実（日付・番号・金額・時間）を変えたときに直すファイル
 
 1. 該当ページのHTML（本文と、同じページの構造化データ）

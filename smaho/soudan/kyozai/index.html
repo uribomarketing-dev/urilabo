@@ -166,8 +166,8 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_kyozai.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-kyozai.woff2?v=20270101d) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-kyozai.woff2?v=20270101d) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-kyozai.woff2?v=20270101e) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-kyozai.woff2?v=20270101e) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 /* 教材の一覧 */
@@ -249,6 +249,9 @@ p.koe{border-left:5px solid var(--yellow);padding:4px 0 4px 14px;font-weight:700
 <div data-easy-hide class="answer"><b>ひとことで言うと</b><p>うりぼのスマホ相談室が作った、スマホトラブルの教材です。グループホームや作業所の職員、相談支援専門員、特別支援学校の先生、ご家族が、印刷してそのまま使えます。新しい手口が出たときは「今月の注意」を入れ替えます。</p></div>
 
 <p class="sdnews" data-easy-hide><!--NEWS:START--><span>最新の動き</span><time datetime="2027-01-01">2027.01.01</time><a href="https://inoya.tokyo/history/press/20270101_anone-phase2.html" target="_blank" rel="noopener" data-track="news_press">スマホ見守りサービス「あのね」、相談室と教材の二つで第二フェーズの開発を進めます</a><!--NEWS:END--></p>
+
+<style>.simlink{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin:22px 0;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--radius);text-decoration:none;color:inherit;background:var(--bg)}.simlink img{width:64px;height:auto;display:block}.simlink b{display:block;font-size:1.1rem;line-height:1.5}.simlink span{font-size:.95rem;line-height:1.6}</style>
+<a class="simlink" href="/smaho/sim/" data-easy-hide data-track="sim_open"><img src="/smaho/sim/uribo-face.webp" width="360" height="336" alt="" loading="lazy"><span><b>うりぼのスマホ（練習シミュレーター）</b>偽のSMSや課金の画面を、本人と一緒に押して練習できます。10の事例があります。</span></a>
 
 <section data-easy-hide id="scene"><h2>使う場面から選ぶ</h2>
 <ul class="scene">
