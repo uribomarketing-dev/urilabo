@@ -17,6 +17,12 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 
 トップの「最新の動き」と「うりぼラボの歩み」は scripts/update_news.py が自動で書き換えます。手では直しません。
 
+相談室（smaho/soudan/）と教材（smaho/soudan/kyozai/）のページも、次の3つが自動で変わります。
+
+- 「最新の動き」の1行 … scripts/update_news.py が、トップの帯と一緒に書き換えます。
+- 「今月の確かめごと」… 12か月分の文面は scripts/season_data.py にあります。scripts/update_season.py が毎日、今月の分に印を付けます。文面を変えたときは `python3 scripts/update_season.py --rebuild` を動かし、書体（scripts/build_soudan_font.py と scripts/build_kyozai_font.py）も作り直して、ページの書体の ?v=… を新しくします。
+- 更新日 … 構造化データの dateModified と本文の「更新日」は、deploy のときに scripts/update_modified.py が、そのページを最後に直した日にそろえます。手では直しません。
+
 ## 事実（日付・番号・金額・時間）を変えたときに直すファイル
 
 1. 該当ページのHTML（本文と、同じページの構造化データ）

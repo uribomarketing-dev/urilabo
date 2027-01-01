@@ -4,6 +4,7 @@
 更新対象（index.html 内のマーカーの間だけ書き換える）
   <!--NEWS:START-->…<!--NEWS:END-->        上部「最新の動き」帯（プレスリリース最新1件＋note最新1件）
   <!--HISTORY:START-->…<!--HISTORY:END-->  「うりぼラボの歩み」（ラボ関連のプレスリリース最新6件）
+相談室と教材のページ（SUBPAGES）の <!--NEWS:START-->…<!--NEWS:END--> にも、プレスリリース最新1件を1行で入れる。
 
 - 標準ライブラリのみ。取得・解析に失敗したブロックは現状維持（壊れた表示を出さない）。
 - リンク先は inoya.tokyo/history/ と note.com/inovision/ のURLだけ許可する。
@@ -22,6 +23,7 @@ ALLOWED_PRESS = "https://inoya.tokyo/history/"
 ALLOWED_NOTE = "https://note.com/inovision/"
 LAB_KEYWORD = "ラボ"      # タイトル・要約にこの語を含むリリースを「ラボ関連」とみなす
 LAB_COUNT = 6
+SUBPAGES = ["smaho/soudan/index.html", "smaho/soudan/kyozai/index.html"]
 INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 JST = timezone(timedelta(hours=9))
 E = html.escape
@@ -153,6 +155,30 @@ def news_row(tag_html, rec, all_url, kind):
     )
 
 
+def sub_row(rec):
+    """相談室・教材のページ用の1行（端末の書体で出す。ページの専用書体に無い文字が入るため）。"""
+    return (
+        f'<span>最新の動き</span><time datetime="{date_iso(rec["key"])}">{date_label(rec["key"])}</time>'
+        f'<a href="{E(rec["url"], quote=True)}" target="_blank" rel="noopener" data-track="news_press">{E(rec["title"])}</a>'
+    )
+
+
+def update_subpages(items):
+    if not items:
+        return
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    for rel in SUBPAGES:
+        path = os.path.join(root, rel)
+        try:
+            page = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        page, c = replace_block(page, "NEWS", sub_row(items[0]))
+        if c:
+            open(path, "w", encoding="utf-8").write(page)
+            print(f"updated {rel}")
+
+
 def history_card(it):
     s = f'<p>{E(it["sum"])}</p>' if it["sum"] else ""
     return (
@@ -214,6 +240,8 @@ def main():
         cards = "\n        ".join(history_card(i) for i in lab)
         src, c = replace_block(src, "HISTORY", "\n        " + cards + "\n        ")
         changed |= c
+
+    update_subpages(items)
 
     if not changed:
         print("no change")

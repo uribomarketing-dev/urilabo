@@ -1,6 +1,7 @@
 name: update-news
 
-# note と inoya.tokyo/history/ の最新を取得し、index.html の「最新の動き」帯を自動更新する
+# note と inoya.tokyo/history/ の最新を取得し、index.html の「最新の動き」帯を自動更新する。
+# 相談室と教材のページの「最新の動き」の1行と、「今月の確かめごと」の月の印も、ここで合わせる。
 on:
   schedule:
     - cron: "17 */6 * * *"   # 6時間ごと（UTC）
@@ -21,16 +22,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Update news bar
         run: python3 scripts/update_news.py
+      - name: Update monthly check (season)
+        run: python3 scripts/update_season.py
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- index.html; then
+          FILES="index.html smaho/soudan/index.html smaho/soudan/kyozai/index.html"
+          if git diff --quiet -- $FILES; then
             echo "no change"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "最新の動き帯を自動更新"
+          git add $FILES
+          git commit -m "最新の動きと今月の確かめごとを自動更新"
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
