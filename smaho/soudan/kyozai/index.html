@@ -166,8 +166,8 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_kyozai.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-kyozai.woff2) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-kyozai.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-kyozai.woff2?v=20270101b) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-kyozai.woff2?v=20270101b) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 /* 教材の一覧 */
@@ -234,7 +234,7 @@ p.koe{border-left:5px solid var(--yellow);padding:4px 0 4px 14px;font-weight:700
 <header class="top"><div class="wrap"><a href="/" aria-label="うりぼラボ トップページへ"><img src="/images/logo_labo.png" width="700" height="379" alt="DX特化型・事業創出型 就労継続支援B型作業所 うりぼラボ"></a><a class="btn sm" href="https://line.me/R/ti/p/@839fvugi" target="_blank" rel="noopener">LINEで相談する</a></div></header>
 <div class="band" data-easy-hide><div class="wrap">
 <p class="crumb"><a href="/">うりぼラボ</a> › <a href="/smaho/">スマホ見守りサービス</a> › <a href="/smaho/soudan/">スマホトラブル相談</a> › 支援者・先生のための教材</p>
-<div class="heroflex" id="heroflex"><p class="hero-logo"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室"></picture></p><img class="uribo" src="img/uribo-kakunin.webp" width="439" height="480" alt="スマホを確かめているうりぼ"></div>
+<div class="heroflex" id="heroflex"><p class="hero-logo"><img src="/smaho/soudan/kyozai/logo.webp" width="2048" height="1152" alt="うりぼのスマホ教材 for Educators" style="mix-blend-mode:multiply"></p><img class="uribo" src="img/uribo-kakunin.webp" width="439" height="480" alt="スマホを確かめているうりぼ"></div>
 <p class="catch">印刷して、配る。貼る。<br>一緒に書く。</p>
 <h1>支援者・先生のためのスマホトラブル教材（無料・印刷できます）</h1>
 <p class="lead">障がいのある人からスマホの相談を受けたときに使えるA4の紙を、10種類置いています。使う人のための解説の手引きも付けました。</p>
@@ -307,13 +307,21 @@ p.koe{border-left:5px solid var(--yellow);padding:4px 0 4px 14px;font-weight:700
 <li>名前や連絡先を書き込む欄は、使う場所に合わせて書いてください。</li>
 </ul></section>
 
+<style>.p2{margin:48px 0}.p2-grid{display:grid;gap:14px;grid-template-columns:1fr;margin:18px 0 14px}@media(min-width:640px){.p2-grid{grid-template-columns:1fr 1fr}}.p2-card{display:block;border:2px solid #331700;border-radius:16px;padding:16px 18px 18px;background:#fff;color:#331700;text-decoration:none}.p2-card img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 10px}.p2-card .p2-mul{mix-blend-mode:multiply;max-width:340px}.p2-card strong{display:block;font-size:1.1rem;line-height:1.5}.p2-card span{display:block;font-size:.95rem;line-height:1.8;margin-top:4px}.p2-credit{font-size:.92rem;margin:0 0 6px}</style><section data-easy-hide id="phase2" class="p2"><h2>「あのね」の開発は、第二フェーズに入っています</h2>
+<p>スマホ見守りサービス「あのね」の開発は、うりぼのスマホ相談室と、うりぼのスマホ教材 for Educators の二つで進める第二フェーズに入っています。</p>
+<div class="p2-grid"><a class="p2-card" href="/smaho/soudan/"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室" loading="lazy" decoding="async"></picture><strong>うりぼのスマホ相談室</strong><span>障がいのある人のスマホの困りごとを、LINEで無料で相談できます。</span></a><a class="p2-card" href="/smaho/soudan/kyozai/"><img class="p2-mul" src="/smaho/soudan/kyozai/logo.webp" width="2048" height="1152" alt="うりぼのスマホ教材 for Educators" loading="lazy" decoding="async"><strong>うりぼのスマホ教材 for Educators</strong><span>支援者や先生が、印刷して配ったり貼ったりできる教材を、無料で置いています。</span></a></div>
+<p class="p2-credit">運営：合同会社Uribo／協力：ヘムシステム（合同会社猪ノ屋のIT・システム開発部門）</p>
+<p><a href="/smaho/">スマホ見守りサービス「あのね」のページを見る</a>　<a href="https://inoya.tokyo/history/press/20270101_anone-phase2.html" target="_blank" rel="noopener">お知らせを読む</a></p></section>
+
 <section data-easy-hide id="about"><h2>私たちについて</h2>
 <p>この教材は、うりぼのスマホ相談室が作っています。運営しているのは合同会社Uriboです。鹿児島市で、障がいのある人のグループホーム「うりぼベース玉里」「うりぼベース清水」と、就労継続支援B型作業所「うりぼラボ」を運営しています。</p>
 <p>スマホ見守りサービス「あのね」では、これまでに500件を超える相談を受けました。代表の藤原寛は、依存症回復施設で5年間、障がい者グループホームで2年間、支援が必要な人のスマートフォンの使い方に関わってきました。</p>
 <p>教材は、相談室に届く相談と、国民生活センターや警察庁などの発表をもとに作っています。</p>
 <p>私たちは、<a href="https://inoya.tokyo/" target="_blank" rel="noopener">HOUSE OF INOYA</a> の一員です。HOUSE OF INOYA は、合同会社Uriboと合同会社猪ノ屋のグループの名前です。</p>
 <dl class="facts">
+<dt>教材の名前</dt><dd>うりぼのスマホ教材 for Educators</dd>
 <dt>作っている所</dt><dd>うりぼのスマホ相談室</dd>
+<dt>協力</dt><dd>ヘムシステム（合同会社猪ノ屋のIT・システム開発部門）</dd>
 <dt>運営</dt><dd><a href="/about/">合同会社Uribo</a>（代表社員 藤原寛）</dd>
 <dt>相談の窓口</dt><dd><a href="/smaho/soudan/">うりぼのスマホ相談室</a>（LINE・無料、受付は毎日9:00〜17:00）</dd>
 <dt>教材の更新</dt><dd>毎週月曜に新しい手口の情報を確かめています</dd>
