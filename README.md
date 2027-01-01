@@ -64,3 +64,11 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 - easy/easy-ja.js を変えたときは、全ページの読み込み先の ?v=… も新しい値に変えます（ブラウザが1週間、古いファイルを使い続けるため）。
 - 本文の事実を変えたときは、同じページのかんたん版も直します。空き状況の日付は scripts/update_vacancy.py がカードの中もまとめて変えます。
 - ediblespoon/ は自動では反映されません（ediblespoon-sync の push を手で動かします）。別ドメインなので、共通スクリプトは https://urilabo.com/easy/easy-ja.js を読み込みます。
+
+## 検索とAI向けの整え（2027年1月1日）
+
+- スマホの7ページは、パンくず（構造化データ）をすべて「うりぼラボ › うりぼのスマホ相談室（/smaho/）› 各ページ」にそろえた。ページを足すときも同じ形にする。
+- 入口（/smaho/）の h1 は説明の一文（障がいのある人のスマホの困りごとを…）。「今日は、どうしましたか？」は見た目だけ大きい p（class="q"）。
+- /smaho/sim/ の事例一覧は、スクリプトを動かさない検索やAIにも読めるよう、HTMLにも同じ内容を書いてある（ul#caselist と、構造化データの hasPart）。CASES の題や副題を変えたら、この2か所も同じ文に直す。
+- サイト共通の案内リンク「スマホ見守りサービス」は入口（/smaho/）へ。「あのね」と書いてあるリンクだけ /smaho/anone/ へ。
+- llms.txt を直したら `python3 scripts/build_llms_full.py` で llms-full.txt を作り直す。
