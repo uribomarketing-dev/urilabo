@@ -63,6 +63,9 @@
 .sd-resource { padding-block: 48px 0; }
 .sd-resource-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 350px); align-items: center; gap: 36px; border: 1px solid var(--sd-line); border-radius: 16px; padding: 25px 30px; }
 .sd-root .sd-resource-title { font-size: 23px; line-height: 1.55; margin-bottom: 7px; }
+.sd-root .sd-credit { margin: 10px auto 0; text-align: center; font-size: 16px; }
+.sd-kyozai-logo { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.sd-resource-panel { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(220px, 300px); }
 .sd-urgent { padding-block: 18px 0; }
 .sd-urgent-panel { background: var(--sd-cream); border-left: 4px solid var(--sd-salmon); border-radius: 12px; padding: 19px 26px 15px; }
 .sd-urgent-panel p { font-size: 17px; }
@@ -102,6 +105,7 @@
   .sd-root .sd-relationship-summary { text-align: left; margin-top: 20px; font-size: 17px; }
   .sd-resource { padding-top: 31px; }
   .sd-resource-panel { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .sd-root .sd-credit { text-align: left; }
   .sd-root .sd-resource-title { font-size: 19px; }
   .sd-root .sd-btn-outline { width: 100%; }
   .sd-urgent-panel { padding: 16px 16px 12px; }
@@ -114,6 +118,6 @@
   .sd-root .sd-btn-primary { font-size: 17px; }
 }
 
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/zenmarugothic-500-smaho.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/zenmarugothic-500-smaho.woff2?v=20270101b) format("woff2"); }
 
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/zenmarugothic-700-smaho.woff2) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/zenmarugothic-700-smaho.woff2?v=20270101b) format("woff2"); }
