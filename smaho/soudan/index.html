@@ -166,8 +166,8 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_soudan_font.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270101g) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270101g) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102a) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102a) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 .bnrs{display:grid;gap:14px;grid-template-columns:1fr;margin:0 0 14px}
@@ -322,7 +322,7 @@ body .cta p{margin-bottom:4px}
  body #urgent dl.facts dd:last-of-type{grid-column:2;padding:8px 0 8px 8px}
 }
 
-</style>
+body .facts dt a{color:inherit;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px;padding:0 4px}</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -360,10 +360,10 @@ body .cta p{margin-bottom:4px}
 <section data-easy-hide id="urgent"><h2>急ぐときの連絡先</h2>
 <p>次のようなときは、相談室の返事を待たずに、先に電話してください。</p>
 <dl class="facts">
-<dt>110</dt><dd>脅されている、家に来ると言われているなど、身の危険があるとき（警察）</dd>
-<dt>#9110</dt><dd>詐欺かもしれない、被害にあったかもしれないとき（警察相談専用電話）</dd>
-<dt>188</dt><dd>契約、請求、解約のトラブル（消費者ホットライン。近くの消費生活センターにつながります）</dd>
-<dt>0120-279-338</dt><dd>気持ちがつらくて、消えたいと思うとき（よりそいホットライン。24時間、無料）</dd>
+<dt><a href="tel:110" data-track="urgent_tel">110</a></dt><dd>脅されている、家に来ると言われているなど、身の危険があるとき（警察）</dd>
+<dt><a href="tel:%239110" data-track="urgent_tel">#9110</a></dt><dd>詐欺かもしれない、被害にあったかもしれないとき（警察相談専用電話）</dd>
+<dt><a href="tel:188" data-track="urgent_tel">188</a></dt><dd>契約、請求、解約のトラブル（消費者ホットライン。近くの消費生活センターにつながります）</dd>
+<dt><a href="tel:0120279338" data-track="urgent_tel">0120-279-338</a></dt><dd>気持ちがつらくて、消えたいと思うとき（よりそいホットライン。24時間、無料）</dd>
 </dl>
 <p>カードの番号や口座の情報を入力してしまったときは、カード会社や銀行にもすぐ連絡してください。どこにかければよいか分からないときは、相談室に送ってください。一緒に考えます。</p></section>
 <section data-easy-hide id="do"><h2>相談室がすること、できないこと</h2>

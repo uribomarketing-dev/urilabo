@@ -158,7 +158,7 @@ def news_row(tag_html, rec, all_url, kind):
 def sub_row(rec):
     """相談室・教材のページ用の1行（端末の書体で出す。ページの専用書体に無い文字が入るため）。"""
     return (
-        f'<span>最新の動き</span><time datetime="{date_iso(rec["key"])}">{date_label(rec["key"])}</time>'
+        f'<time datetime="{date_iso(rec["key"])}">{date_label(rec["key"])}</time>'
         f'<a href="{E(rec["url"], quote=True)}" target="_blank" rel="noopener" data-track="news_press">{E(rec["title"])}</a>'
     )
 
