@@ -166,8 +166,8 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_soudan_font.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102a) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102a) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102c) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102c) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 .bnrs{display:grid;gap:14px;grid-template-columns:1fr;margin:0 0 14px}
@@ -300,6 +300,8 @@ body .entfoot a{min-height:48px;margin:0 12px 0 0;line-height:1.6;display:inline
 body .ent .hours{text-align:center;font-size:var(--body);line-height:1.6;margin:0 0 12px;font-weight:700}
 body .ease{max-width:740px;margin:0 auto;padding:22px 0 6px;border-top:1px solid var(--line)}
 body .ease h2{margin:0 0 12px}
+body .ease h3{margin:20px 0 10px;font-size:1.1rem;line-height:1.5}
+body #season{max-width:740px;margin:0 auto;padding:22px 0 6px;border-top:1px solid var(--line)}
 body .ease ul{list-style:none;margin:0 0 12px;padding:0}
 body .ease li{padding:10px 0 10px 14px;border-left:6px solid var(--yellow);margin:0 0 10px;line-height:1.7}
 body .ease li b{display:block;font-size:1.05em}
@@ -345,30 +347,20 @@ body footer .tel a{font-weight:700}
 <li><b>名前は言わなくてかまいません。</b>LINEの表示名のままで相談できます。本名や住所を聞くことはありません。</li>
 <li><b>無料です。</b>本人、ご家族、支援者のどなたからでも、日本全国から送れます。</li>
 </ul>
-<p class="entbtn"><a class="btn" href="/smaho/soudan/" data-track="ent_before_soudan">相談のしかたを見る</a></p>
-</section>
-<section class="ease" id="often"><h2>よくある相談</h2>
+<h3 id="often">よくある相談</h3>
 <ul class="often">
 <li><b>「当選しました」と画面に出た。</b>受け取りの手続きをする前に、その画面の写真を送ってください。</li>
 <li><b>身に覚えのない請求が来た。</b>払う前に、届いた画面や請求書の写真を送ってください。</li>
 <li><b>ゲームやアプリの課金が止まらない。</b>責めません。いくら使ったかを、一緒に確かめます。</li>
 </ul>
 <p>どれに当てはまるか分からなくても大丈夫です。</p>
+<p class="entbtn"><a class="btn" href="/smaho/soudan/" data-track="ent_before_soudan">相談のしかたを見る</a></p>
 </section>
 <section class="ease" id="peek"><h2>中身を少し見る</h2>
 <div class="peek">
 <a href="/smaho/sim/" data-track="ent_peek_sim"><img src="/smaho/img/sim-gamen.webp" width="480" height="648" alt="練習の画面の例。「おめでとうございます！最新のスマホが当選しました」と出て、「受け取る」のボタンがある" loading="lazy" decoding="async"><span><b>練習する画面</b>つくりものの画面を押して、どこで止まるかを確かめます。10の事例があります。</span></a>
 <a href="/smaho/soudan/kyozai/" data-track="ent_peek_kyozai"><img src="/smaho/soudan/kyozai/img/01-aikotoba.webp" width="579" height="819" alt="配る紙の見本。合言葉「止まる・調べる・聞く」を書いたA4の教材" loading="lazy" decoding="async"><span><b>配る紙の見本</b>支援者や先生が、印刷して配ったり貼ったりできます。A4のPDFが10種類、無料です。</span></a>
 </div>
-</section>
-<section class="ease" id="who"><h2>聞いているのは、こういう者です</h2>
-<div class="who">
-<img src="/images/staff_fujiwara_720.webp" width="720" height="720" alt="合同会社Uribo代表社員・藤原寛" loading="lazy" decoding="async">
-<div><p class="say">責めません。取り上げません。本人が「マズい」と感じた瞬間を待って、そこで声をかけます。</p>
-<p class="sig">合同会社Uribo 代表社員　藤原 寛</p></div>
-</div>
-<p>スマホ見守りサービス「あのね」では、2025年10月から東京と福岡で相談を受けはじめ、件数は500件を超えました。うりぼのスマホ相談室は、その経験をもとに開いています。</p>
-<p class="entbtn"><a class="btn" href="/smaho/about/" data-track="ent_who_about">始めた理由を読む</a></p>
 </section>
 <section id="season"><h2>今月の確かめごと<span id="season-m">（1月）</span></h2>
 <p>月に一つ、スマホの確かめごとを決めています。月が替わると入れ替わります。</p>
@@ -389,6 +381,15 @@ body footer .tel a{font-weight:700}
 </div>
 <!--SEASON:END-->
 <p><button class="season-more" id="season-more" type="button" aria-pressed="false" hidden>12か月分を見る</button></p>
+</section>
+<section class="ease" id="who"><h2>話を聞く人</h2>
+<div class="who">
+<img src="/images/staff_fujiwara_720.webp" width="720" height="720" alt="合同会社Uribo代表社員・藤原寛" loading="lazy" decoding="async">
+<div><p class="say">責めません。取り上げません。本人が「マズい」と感じた瞬間を待って、そこで声をかけます。</p>
+<p class="sig">合同会社Uribo 代表社員　藤原 寛</p></div>
+</div>
+<p>スマホ見守りサービス「あのね」では、2025年10月から東京と福岡で相談を受けはじめ、件数は500件を超えました。うりぼのスマホ相談室は、その経験をもとに開いています。</p>
+<p class="entbtn"><a class="btn" href="/smaho/about/" data-track="ent_who_about">始めた理由を読む</a></p>
 </section>
 <style>.sdnews{margin:18px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:.9rem;line-height:1.7}.sdnews:empty{display:none}.sdnews span{font-weight:700;margin-right:.6em}.sdnews time{margin-right:.6em;color:var(--muted)}.season article{display:none;border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px 8px;margin:0 0 12px;background:var(--bg)}.season article.on,.season.all article{display:block}.season article.on{border:2px solid var(--accent)}.season h3{margin:14px 0 6px}.season p{margin:0 0 10px}.season-more{font:inherit;font-size:.95rem;font-weight:700;min-height:48px;padding:10px 18px;border:1px solid var(--accent);border-radius:999px;background:var(--bg);color:var(--accent);cursor:pointer}</style><script>(function(){var b=document.getElementById("season-box");if(!b)return;var m=new Date(Date.now()+9*36e5).getUTCMonth()+1;b.querySelectorAll("article").forEach(function(a){a.classList.toggle("on",+a.getAttribute("data-m")===m)});var s=document.getElementById("season-m");if(s)s.textContent="（"+m+"月）";var t=document.getElementById("season-more");if(t){t.hidden=false;t.onclick=function(){var o=b.classList.toggle("all");t.setAttribute("aria-pressed",o);t.textContent=o?"今月の分だけにする":"12か月分を見る"}}})();</script>
 <p class="entfoot"><a href="/smaho/about/">私たちについて</a><a href="/smaho/anone/">スマホ見守りサービス「あのね」</a></p>
