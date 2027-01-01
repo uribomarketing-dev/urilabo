@@ -166,15 +166,15 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_soudan_font.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102c) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102c) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102d) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102d) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 .bnrs{display:grid;gap:14px;grid-template-columns:1fr;margin:0 0 14px}
 .bnr{display:block;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg)}
 .bnr img{display:block;width:100%;height:auto}
 </style>
-<style id="gpt-layout">
+<script src="/easy/easy-ja.js?v=20261219b" defer></script><style id="gpt-layout">
 
 /* GPT layout — 2027-01-01. Existing markup, assets and behavior remain intact. */
 :root{
@@ -317,18 +317,20 @@ body .who img{width:112px;height:112px;object-fit:cover;border-radius:5px;displa
 body .who .say{font-weight:700;line-height:1.7;margin:0 0 6px}
 body .who .sig{font-size:.92rem;color:var(--muted);margin:0}
 body footer .tel a{font-weight:700}
-</style>
+body .sos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}body .sos .soslab{font-weight:700;font-size:var(--body);white-space:nowrap}body .sos a{flex-direction:column;min-width:78px;padding:5px 6px}body .ent .hours{margin:0 0 8px}body .sos a b{font-size:var(--heading);line-height:1.15}body .sos a span{font-size:.82rem;font-weight:500;line-height:1.3}</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="うりぼラボ トップページへ"><img src="/images/logo_labo.png" width="700" height="379" alt="DX特化型・事業創出型 就労継続支援B型作業所 うりぼラボ"></a><a class="btn sm" href="https://line.me/R/ti/p/@839fvugi" target="_blank" rel="noopener">LINEで相談する</a></div></header>
 <nav class="rooms" aria-label="うりぼのスマホ相談室の中"><a href="/smaho/" aria-current="page">入口</a><a href="/smaho/soudan/">相談する</a><a href="/smaho/sim/">練習する</a><a href="/smaho/soudan/kyozai/">教える</a><a href="/smaho/about/">私たち</a></nav><style>.rooms{display:flex;gap:4px;overflow-x:auto;padding:8px 8px;border-bottom:1px solid var(--line);background:var(--bg);font-size:.84rem;font-weight:700;white-space:nowrap;-webkit-overflow-scrolling:touch}.rooms a{flex:none;padding:6px 9px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:36px;line-height:1.5}.rooms a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}@media(min-width:760px){.rooms{justify-content:center}}details.fold{margin:0 0 10px}details.fold>summary{font-size:1.1rem}.foldin{padding:6px 16px 14px}.foldin>*:first-child{margin-top:8px}.folds{margin:34px 0 0}.folds>h2{font-size:1rem;color:var(--muted);border:0;padding:0;margin:0 0 10px}</style>
 <main id="main" class="wrap">
+<template data-easy-sum><p class="ej-label">このページのかんたん版</p><p class="ej-title" role="heading" aria-level="2">うりぼのスマホ<ruby>相談室<rt>そうだんしつ</rt></ruby></p><p>スマホで<ruby>困<rt>こま</rt></ruby>ったことを、聞いて、一緒に考える場所です。<br>お金はかかりません。</p><p class="ej-h" role="heading" aria-level="3">えらんでください</p><div class="ej-btns"><a href="/smaho/soudan/">いま、困っている（LINEで相談する）</a><a href="/smaho/sim/"><ruby>練習<rt>れんしゅう</rt></ruby>したい</a><a href="/smaho/soudan/kyozai/"><ruby>教<rt>おし</rt></ruby>えたい</a></div><p class="ej-h" role="heading" aria-level="3">急ぐとき</p><p>こわい思いをしている、おどされているとき：<a href="tel:110">110</a><br><ruby>詐欺<rt>さぎ</rt></ruby>かもしれないとき：<a href="tel:%239110">#9110</a><br><ruby>契約<rt>けいやく</rt></ruby>やお金のトラブル：<a href="tel:188">188</a></p><p class="ej-h" role="heading" aria-level="3">送らないでください</p><p><ruby>暗証番号<rt>あんしょうばんごう</rt></ruby>、パスワード、カードの番号は送らないでください。<br>SMSで届く数字（<ruby>認証<rt>にんしょう</rt></ruby>コード）も送らないでください。</p><p class="ej-foot">くわしく読みたいときは、右下の「ふつうの文章にもどす」を押してください。</p></template>
+
 <style>.ent{max-width:560px;margin:0 auto;padding:22px 0 8px}.ent .logo{display:block;width:min(300px,78%);height:auto;margin:0 auto 4px}.ent .what{text-align:center;margin:0 0 18px}.ent .q{text-align:center;font-size:1.6rem;line-height:1.5;margin:0 0 16px;border:0;padding:0}
 .doors{display:grid;gap:12px;margin:0 0 18px}.door{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;min-height:84px}.door b{display:block;font-size:1.3rem;line-height:1.45}.door span span{display:block;font-size:.95rem;line-height:1.55;color:var(--muted)}.door i{font-style:normal;font-weight:700;font-size:1.4rem}.door.main{background:var(--yellow);padding:22px 18px}.door.main b{font-size:1.45rem}.door.main span span{color:var(--ink)}
 .sos{text-align:center;margin:0 0 6px;font-weight:700}.sos a{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:2px 12px;margin:4px 3px;text-decoration:none;color:var(--ink);min-height:44px;line-height:2.2}.sosnote{text-align:center;font-size:.88rem;color:var(--muted);margin:0 0 30px}
 .entfoot{text-align:center;font-size:.95rem;margin:26px 0 0}.entfoot a{margin:0 8px;display:inline-block;min-height:44px;line-height:2.6}</style>
-<div class="ent">
+<div class="ent" data-easy-hide>
 <picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img class="logo" src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室" fetchpriority="high"></picture>
 <h1 class="what">障がいのある人のスマホの困りごとを、<br>聞いて、一緒に考える場所です。</h1>
 <p class="q">今日は、どうしましたか？</p>
@@ -338,14 +340,15 @@ body footer .tel a{font-weight:700}
 <a class="door" href="/smaho/soudan/kyozai/" data-track="door_kyozai"><span><b>教えたい</b><span>支援者、先生へ。配る紙と、説明の手引き</span></span><i aria-hidden="true">→</i></a>
 </div>
 <p class="hours">LINEの受付は毎日9:00から17:00。当日中に返事します。</p>
-<p class="sos">急ぐときは　<a href="tel:110">110</a><a href="tel:%239110">#9110</a><a href="tel:188">188</a></p>
-<p class="sosnote">身の危険は110、詐欺やおどしは #9110、契約や請求は188です。</p>
+<p class="sos"><span class="soslab">急ぐときは</span><a href="tel:110"><b>110</b><span>身の危険</span></a><a href="tel:%239110"><b>#9110</b><span>詐欺・おどし</span></a><a href="tel:188"><b>188</b><span>契約・請求</span></a></p>
+<p class="sosnote">相談室の返事を待たずに、先に電話してください。</p>
 </div>
-<section class="ease" id="before"><h2>相談の前に</h2>
+<section data-easy-hide class="ease" id="before"><h2>相談の前に</h2>
 <ul class="three">
 <li><b>写真だけでもかまいません。</b>文章にするのが難しいときは、画面の写真（スクリーンショット）や請求書の写真を送ってください。</li>
 <li><b>名前は言わなくてかまいません。</b>LINEの表示名のままで相談できます。本名や住所を聞くことはありません。</li>
 <li><b>無料です。</b>本人、ご家族、支援者のどなたからでも、日本全国から送れます。</li>
+<li><b>送らないでほしいものがあります。</b>暗証番号、パスワード、カードの番号、SMSで届く認証コードは送らないでください。写真に写っているときは、隠してから送ってください。</li>
 </ul>
 <h3 id="often">よくある相談</h3>
 <ul class="often">
@@ -356,13 +359,13 @@ body footer .tel a{font-weight:700}
 <p>どれに当てはまるか分からなくても大丈夫です。</p>
 <p class="entbtn"><a class="btn" href="/smaho/soudan/" data-track="ent_before_soudan">相談のしかたを見る</a></p>
 </section>
-<section class="ease" id="peek"><h2>中身を少し見る</h2>
+<section data-easy-hide class="ease" id="peek"><h2>中身を少し見る</h2>
 <div class="peek">
 <a href="/smaho/sim/" data-track="ent_peek_sim"><img src="/smaho/img/sim-gamen.webp" width="480" height="648" alt="練習の画面の例。「おめでとうございます！最新のスマホが当選しました」と出て、「受け取る」のボタンがある" loading="lazy" decoding="async"><span><b>練習する画面</b>つくりものの画面を押して、どこで止まるかを確かめます。10の事例があります。</span></a>
 <a href="/smaho/soudan/kyozai/" data-track="ent_peek_kyozai"><img src="/smaho/soudan/kyozai/img/01-aikotoba.webp" width="579" height="819" alt="配る紙の見本。合言葉「止まる・調べる・聞く」を書いたA4の教材" loading="lazy" decoding="async"><span><b>配る紙の見本</b>支援者や先生が、印刷して配ったり貼ったりできます。A4のPDFが10種類、無料です。</span></a>
 </div>
 </section>
-<section id="season"><h2>今月の確かめごと<span id="season-m">（1月）</span></h2>
+<section data-easy-hide id="season"><h2>今月の確かめごと<span id="season-m">（1月）</span></h2>
 <p>月に一つ、スマホの確かめごとを決めています。月が替わると入れ替わります。</p>
 <!--SEASON:START-->
 <div class="season" id="season-box" data-now="1">
@@ -382,7 +385,7 @@ body footer .tel a{font-weight:700}
 <!--SEASON:END-->
 <p><button class="season-more" id="season-more" type="button" aria-pressed="false" hidden>12か月分を見る</button></p>
 </section>
-<section class="ease" id="who"><h2>話を聞く人</h2>
+<section data-easy-hide class="ease" id="who"><h2>話を聞く人</h2>
 <div class="who">
 <img src="/images/staff_fujiwara_720.webp" width="720" height="720" alt="合同会社Uribo代表社員・藤原寛" loading="lazy" decoding="async">
 <div><p class="say">責めません。取り上げません。本人が「マズい」と感じた瞬間を待って、そこで声をかけます。</p>
@@ -392,7 +395,7 @@ body footer .tel a{font-weight:700}
 <p class="entbtn"><a class="btn" href="/smaho/about/" data-track="ent_who_about">始めた理由を読む</a></p>
 </section>
 <style>.sdnews{margin:18px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:.9rem;line-height:1.7}.sdnews:empty{display:none}.sdnews span{font-weight:700;margin-right:.6em}.sdnews time{margin-right:.6em;color:var(--muted)}.season article{display:none;border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px 8px;margin:0 0 12px;background:var(--bg)}.season article.on,.season.all article{display:block}.season article.on{border:2px solid var(--accent)}.season h3{margin:14px 0 6px}.season p{margin:0 0 10px}.season-more{font:inherit;font-size:.95rem;font-weight:700;min-height:48px;padding:10px 18px;border:1px solid var(--accent);border-radius:999px;background:var(--bg);color:var(--accent);cursor:pointer}</style><script>(function(){var b=document.getElementById("season-box");if(!b)return;var m=new Date(Date.now()+9*36e5).getUTCMonth()+1;b.querySelectorAll("article").forEach(function(a){a.classList.toggle("on",+a.getAttribute("data-m")===m)});var s=document.getElementById("season-m");if(s)s.textContent="（"+m+"月）";var t=document.getElementById("season-more");if(t){t.hidden=false;t.onclick=function(){var o=b.classList.toggle("all");t.setAttribute("aria-pressed",o);t.textContent=o?"今月の分だけにする":"12か月分を見る"}}})();</script>
-<p class="entfoot"><a href="/smaho/about/">私たちについて</a><a href="/smaho/anone/">スマホ見守りサービス「あのね」</a></p>
+<p class="entfoot" data-easy-hide><a href="/smaho/about/">私たちについて</a><a href="/smaho/anone/">スマホ見守りサービス「あのね」</a></p>
 </main>
 <footer><div class="wrap">
 <p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：合同会社Uribo（代表社員 藤原寛）<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
