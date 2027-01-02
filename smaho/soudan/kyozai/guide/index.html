@@ -166,8 +166,8 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_kyozai.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-kyozai.woff2?v=20270102k) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-kyozai.woff2?v=20270102k) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-kyozai.woff2?v=20270102m) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-kyozai.woff2?v=20270102m) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 /* 教材の一覧 */
@@ -228,14 +228,84 @@ p.koe{border-left:5px solid var(--yellow);padding:4px 0 4px 14px;font-weight:700
 .bnr{display:block;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg)}
 .bnr img{display:block;width:100%;height:auto}
 </style>
-<script src="/easy/easy-ja.js?v=20261219b" defer></script></head>
+<script src="/easy/easy-ja.js?v=20261219b" defer></script><style id="gpt-layout">
+:root{color-scheme:light;--ink:#331700;--muted:#6a5140;--sub:#6a5140;--line:#e7d9c2;--bg:#fff9f0;--soft:#fffaf0;--soft2:#fff1cf;--yellow:#fdd048;--mark:#fff1cf;--accent:#331700;--accent-ink:#fffaf0;--radius:4px;--linegreen:#06c755}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;font-size:16px;font-weight:500;line-height:1.8;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+body :focus-visible{outline:3px solid #331700;outline-offset:3px}
+body a{text-underline-offset:3px}
+body header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+body header.top .wrap{width:min(calc(100% - 32px),1080px);margin:auto;padding:3px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+body header.top .wrap>a:first-child{display:flex;align-items:center;min-height:48px;max-width:42%}
+body header.top img{height:48px;width:auto;max-width:100%;padding:0;background:transparent;border-radius:0;object-fit:contain}
+body header.top .btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;font-size:13px;line-height:1.35;font-weight:700;text-decoration:none;border-radius:4px;border:1px solid #06c755;background:#06c755;color:#331700}
+body nav.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0 max(0px,calc((100% - 700px)/2));width:100%;overflow:visible;background:var(--bg);border-bottom:1px solid var(--line)}
+body nav.rooms a{display:flex;justify-content:center;align-items:center;min-width:0;min-height:48px;padding:4px 0;border:0;border-radius:0;border-bottom:3px solid transparent;white-space:nowrap;line-height:1.3;font-size:clamp(12px,3.8vw,16px);font-weight:700;color:#331700;text-decoration:none}
+body nav.rooms a[aria-current]{background:var(--soft2);border-bottom-color:var(--ink)}
+body footer{border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink);background:var(--bg);padding:20px 0}
+
+body{padding-bottom:76px}
+body .wrap{width:min(calc(100% - 32px),1080px)}
+body .band{background:var(--bg);padding:0 0 18px;border-bottom:1px solid var(--line)}
+body .band h1{font-size:22px;line-height:1.45}
+body .band img{max-width:min(320px,100%);height:auto;object-fit:contain}
+body .band .crumb,body .meta,body .src{font-size:13px;line-height:1.6;color:var(--muted)}
+body main>section{border-top:1px solid var(--line);padding:28px 0}
+body main>section:first-of-type{border-top:0}
+body main>section>h2{border:0;padding:0;font-size:22px;line-height:1.45;margin:0 0 14px}
+body main h3{font-size:17px;line-height:1.55}
+body .btn,body .dock a,body a.dl{border-radius:4px;min-height:48px;font-size:16px;line-height:1.35;padding:10px 14px}
+body .btn.line,body .dock a.p{background:#06c755;border-color:#06c755;color:#331700}
+body .dock{background:var(--bg);gap:8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+body nav.toc{border-radius:4px;background:#fff1cf}
+body nav.toc a{display:inline-flex;align-items:center;min-height:48px}
+body #use details.kz{border:1px solid var(--line);border-radius:4px;background:#fffdf9;margin:0 0 12px;overflow:hidden}
+body #use details.kz>summary{min-height:72px;padding:14px 36px 14px 14px;border:0;background:#fffdf9;line-height:1.5;position:relative}
+body #use details.kz>summary .k{color:#331700;background:#fff1cf;border-radius:4px;padding:4px 8px;font-size:13px}
+body #use details.kz>summary b{font-size:17px;line-height:1.5}
+body #use details.kz>summary .goal{font-size:14px;line-height:1.65;color:var(--muted)}
+body #use details.kz[open]>summary{background:#fff1cf;border-bottom:1px solid var(--line)}
+body #use .kzb{padding:14px}
+body #use .kzb>h3{border-top:1px solid var(--line);padding:17px 0 8px;margin:22px 0 8px;font-size:17px}
+body #use .kzb>h3:first-child{border-top:0;margin-top:0;padding-top:0}
+body #use .kzb p,body #use .kzb li{font-size:16px;line-height:1.8}
+body #use .kzb .gbox,body #use .kzb .koe{background:#fff1cf;border:none;border-left:4px solid #fdd048;border-radius:4px;padding:14px;margin:12px 0}
+body #use .kzb .tw{overflow-x:auto;max-width:100%}
+body #use .kzb table{font-size:14px;line-height:1.6}
+body #oshiekata ul.cases{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding:0;list-style:none}
+body #oshiekata ul.cases li{padding:14px;background:#fffdf9;border:1px solid var(--line);border-radius:4px;margin:0}
+body #oshiekata ul.cases b{display:block;color:#331700;line-height:1.5;margin-bottom:6px}
+body #oshiekata ul.cases span{display:block;font-size:15px;line-height:1.75}
+body #oshiekata p.src{border-top:1px solid var(--line);padding-top:12px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+body #oshiekata p.src a{font-size:inherit}
+@media(min-width:760px){body #use .kzb{padding:24px}body #oshiekata ul.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 共通：本文と広告を区別。既存のバナー画像を差し替えて使用。 */
+body aside.ads{width:min(calc(100% - 32px),1080px);max-width:none;margin:40px auto 0;padding:18px 0 20px;border-top:1px solid #e7d9c2;border-bottom:1px solid #e7d9c2;background:transparent}
+body aside.ads .adlab{margin:0 0 10px;padding:0;font:700 13px/1.6 "Zen Maru Gothic",sans-serif;color:#6a5140;letter-spacing:.08em;text-align:left}
+body aside.ads .bnrs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+body aside.ads a.bnr{display:block;min-height:48px;border:1px solid #e7d9c2;border-radius:4px;overflow:hidden;background:#fffaf0;padding:0}
+body aside.ads .bnr picture,body aside.ads .bnr img{display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:0}
+body aside.ads a.bnr:focus-visible{outline:3px solid #331700;outline-offset:3px}
+body footer .tel{padding:14px 12px;margin:16px 0;border-block:1px solid #e7d9c2;background:#fff9f0;font-size:14px;line-height:1.7;color:#331700}
+body footer .tel a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;color:#331700;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:760px){body aside.ads .bnrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* PC用バナーも既存HTML無変更で切り替える（画像ファイルの配置は実装指示参照）。 */
+@media(min-width:760px){
+ body aside.ads a.bnr[href="/base/"] img{content:url("/smaho/soudan/img/bnr-base-pc.webp?v=20270102m");aspect-ratio:3/1;object-fit:contain}
+ body aside.ads a.bnr[href="/"] img{content:url("/smaho/soudan/img/bnr-labo-pc.webp?v=20270102m");aspect-ratio:3/1;object-fit:contain}
+}
+/* Claudeの点検で追加：いまいる部屋の文字が地色と同じで見えなかったため */
+body nav.rooms a[aria-current]{color:var(--ink)}
+</style>
+</head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="top"><div class="wrap"><a href="/" aria-label="うりぼラボ トップページへ"><img src="/images/logo_labo.png" width="700" height="379" alt="DX特化型・事業創出型 就労継続支援B型作業所 うりぼラボ"></a><a class="btn sm" href="https://line.me/R/ti/p/@839fvugi" target="_blank" rel="noopener">LINEで相談する</a></div></header>
 <nav class="rooms" aria-label="うりぼのスマホ相談室の中"><a href="/smaho/">入口</a><a href="/smaho/soudan/">相談する</a><a href="/smaho/sim/">練習する</a><a href="/smaho/soudan/kyozai/" aria-current="page">教える</a><a href="/smaho/about/">私たち</a></nav><style>.rooms{display:flex;gap:4px;overflow-x:auto;padding:8px 8px;border-bottom:1px solid var(--line);background:var(--bg);font-size:.84rem;font-weight:700;white-space:nowrap;-webkit-overflow-scrolling:touch}.rooms a{flex:none;padding:6px 9px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:36px;line-height:1.5}.rooms a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}@media(min-width:760px){.rooms{justify-content:center}}details.fold{margin:0 0 10px}details.fold>summary{font-size:1.1rem}.foldin{padding:6px 16px 14px}.foldin>*:first-child{margin-top:8px}.folds{margin:34px 0 0}.folds>h2{font-size:1rem;color:var(--muted);border:0;padding:0;margin:0 0 10px}</style>
 <div class="band" data-easy-hide><div class="wrap">
 <p class="crumb"><a href="/">うりぼラボ</a> › <a href="/smaho/">うりぼのスマホ相談室</a> › <a href="/smaho/soudan/kyozai/">教える</a> › 教材の解説</p>
-<p class="hero-logo"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室"></picture></p>
+<p class="hero-logo"><img src="/smaho/soudan/kyozai/logo.webp?v=20270102m" width="1500" height="855" alt="うりぼのスマホ教材 for Educators"></p>
 <p class="catch">教材の後ろにある、<br>実際のトラブルを知る</p>
 <h1>スマホトラブル教材の解説（支援者・先生用）</h1>
 <p class="lead">教材を配る人、貼る人、授業や集まりで話す人が、理由まで説明できて、本人と一緒に動けるようにするためのページです。</p>
@@ -520,11 +590,11 @@ p.koe{border-left:5px solid var(--yellow);padding:4px 0 4px 14px;font-weight:700
 <p class="meta">受付時間：毎日9:00〜17:00／相談は無料</p></div>
 </main>
 <aside class="ads" aria-label="広告"><style>.ads{max-width:740px;margin:28px auto 0;padding:0 16px}.ads .adlab{font:700 12px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;letter-spacing:.08em;margin:0 0 6px;opacity:.75}.ads .bnrs{display:grid;gap:12px;grid-template-columns:1fr;margin:0}@media(min-width:700px){.ads .bnrs{grid-template-columns:1fr 1fr}}.ads .bnr{display:block;border:1px solid rgba(128,128,128,.45);overflow:hidden}.ads .bnr img{display:block;width:100%;height:auto}</style><p class="adlab">広告</p><div class="bnrs">
-<a class="bnr" href="/base/" data-track="ad_base"><picture><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102a" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
-<a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/base/" data-track="ad_base"><picture><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102m" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp?v=20270102m" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
 </div></aside>
 <footer><div class="wrap">
-<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：合同会社Uribo（代表社員 藤原寛）<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
+<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo　代表社員 藤原寛）<br>文章構成：猪ノ屋広尾<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
 <p><a href="/">うりぼラボ</a>／<a href="/smaho/">うりぼのスマホ相談室（入口）</a>／<a href="/smaho/soudan/">相談する</a>／<a href="/smaho/about/">私たちについて</a>／<a href="/smaho/soudan/kyozai/">支援者・先生のための教材</a>／<a href="/smaho/privacy.html">プライバシーポリシー</a>／<a href="/about/">基本情報</a>／<a href="/base/">うりぼベース玉里・うりぼベース清水（グループホーム）</a>／<a href="/uribo/">合同会社Uribo</a></p>
 <div class="inoya-banner" style="margin:22px auto 0;padding:16px 16px 0;max-width:1100px;border-top:1px solid rgba(128,128,128,.35);text-align:center;font-size:13px;line-height:1.8;color:inherit"><a href="https://inoya.tokyo/" target="_blank" rel="noopener" data-track="house_of_inoya_footer" style="display:inline-block;max-width:100%"><img src="/images/logo/house_of_inoya_banner.webp" alt="突き進む挑戦に、戦略を。STRATEGIC PARTNER — HOUSE OF INOYA" loading="lazy" decoding="async" width="1600" height="533" style="display:block;width:min(420px,86vw);height:auto;border-radius:10px;margin:0 auto"></a><p style="margin:10px 0 0;opacity:.9">私たちは、<a href="https://inoya.tokyo/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HOUSE OF INOYA</a> の一員です。</p></div>
 </div></footer>

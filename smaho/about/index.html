@@ -166,8 +166,8 @@ details.toc ol{margin:0;padding:10px 16px 14px 2.4em}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0}}
 /* 2027-01-01: 書体をロゴに近い丸ゴシック（Zen Maru Gothic、使う文字だけ）にする。作り直しは scripts/build_soudan_font.py */
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102k) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102k) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/zenmarugothic-500-soudan.woff2?v=20270102m) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:600 900;font-display:swap;src:url(/fonts/zenmarugothic-700-soudan.woff2?v=20270102m) format("woff2")}
 body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
 
 .bnrs{display:grid;gap:14px;grid-template-columns:1fr;margin:0 0 14px}
@@ -175,6 +175,8 @@ body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP","H
 .bnr img{display:block;width:100%;height:auto}
 </style>
 <style id="gpt-layout">
+/* 既存 gpt-layout を保持した完全差し替え用。 */
+
 
 /* GPT layout — 2027-01-01. Existing markup, assets and behavior remain intact. */
 :root{
@@ -290,7 +292,25 @@ body .bnr{border:1px solid var(--line);border-radius:0;background:transparent}
  body .p2-card img{height:125px}
 }
 
-body .hnote{font-size:.92rem;line-height:1.8;color:var(--muted);border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:12px 0 0}</style>
+body .hnote{font-size:.92rem;line-height:1.8;color:var(--muted);border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:12px 0 0}
+
+/* 共通：本文と広告を区別。既存のバナー画像を差し替えて使用。 */
+body aside.ads{width:min(calc(100% - 32px),1080px);max-width:none;margin:40px auto 0;padding:18px 0 20px;border-top:1px solid #e7d9c2;border-bottom:1px solid #e7d9c2;background:transparent}
+body aside.ads .adlab{margin:0 0 10px;padding:0;font:700 13px/1.6 "Zen Maru Gothic",sans-serif;color:#6a5140;letter-spacing:.08em;text-align:left}
+body aside.ads .bnrs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+body aside.ads a.bnr{display:block;min-height:48px;border:1px solid #e7d9c2;border-radius:4px;overflow:hidden;background:#fffaf0;padding:0}
+body aside.ads .bnr picture,body aside.ads .bnr img{display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:0}
+body aside.ads a.bnr:focus-visible{outline:3px solid #331700;outline-offset:3px}
+body footer .tel{padding:14px 12px;margin:16px 0;border-block:1px solid #e7d9c2;background:#fff9f0;font-size:14px;line-height:1.7;color:#331700}
+body footer .tel a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;color:#331700;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:760px){body aside.ads .bnrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* PC用バナーも既存HTML無変更で切り替える（画像ファイルの配置は実装指示参照）。 */
+@media(min-width:760px){
+ body aside.ads a.bnr[href="/base/"] img{content:url("/smaho/soudan/img/bnr-base-pc.webp?v=20270102m");aspect-ratio:3/1;object-fit:contain}
+ body aside.ads a.bnr[href="/"] img{content:url("/smaho/soudan/img/bnr-labo-pc.webp?v=20270102m");aspect-ratio:3/1;object-fit:contain}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -307,13 +327,19 @@ body .hnote{font-size:.92rem;line-height:1.8;color:var(--muted);border-left:4px 
 <section id="hajimeni"><h2>はじめに</h2><p>障がいのある人のグループホームで、支援員として現場に立っています。やっていることは一つです。スマートフォンのトラブルを入口に、利用者さんの暮らしと、大事にしているものを知る。そして本人が「もうやめたい」と思った瞬間に、支援を始めます。</p><p>課金でも詐欺でも、本人は途中で気づいています。「これはマズい」と。<br>それでも止まれません。「もうここまで来たんだから」とやけっぱちになって、事態を悪くしていきます。</p><p>この姿に、見覚えがありました。<br>私は以前、依存の回復支援をしていました。認知行動療法の考え方を叩き込まれたのも、その現場です。酒や薬の現場で何度も見た姿と、スマホのトラブルは少し似ていると感じています。</p><p>もう一つ、似ているところがあります。<br>心根が優しい人、親孝行な人ほど、こじらせやすいのです。周りに心配をかけたくない。だから言えない。言えないまま一人で何とかしようとして、傷口を広げてしまいます。</p><p>後から知ったのですが、この止まれなさには名前が付いていました。破禁自棄効果。依存症の研究者マーラットとゴードンが1985年に、再発の大きな要因として示したものです。</p><p>一度決まりを破った人は、その原因を、自分の内側にある変えようのない欠点に求めます。そして罪悪感と恥を抱えます。その受け取り方が「自分は変われない」という思い込みを固めて、一度のつまずきを全面的な逆戻りに変えてしまうのだそうです。</p><p>スマホでも同じことが起きます。<br>責めれば恥が増えて、人はもっと突っ走ります。取り上げれば、隠れて続けます。<br>だから責めません。取り上げません。本人が「マズい」と感じた瞬間を待って、そこで声をかけます。</p><p>変えるのは人ではない。「もう手遅れだ」という、その瞬間の考えのほうだ。</p><p>「今やめたら、いくらで止まる？」<br>一緒に確かめれば、答えは本人が出します。</p><p>私は治療をする人間ではありません。<br>親のように悲しみもしません。公的機関に頼らざるをえないほど、手に負えない話でもない。<br>それでも本人は、確実に不安で、つらい。<br>その段階が、私の持ち場です。</p><p>ある程度の対応経験がある人間が「ドジだねぇ、あるんだよねぇ、こういう事って」と笑って、責めずに話を聞く。それだけの役です。</p><p>この持ち場で、私たちはスマートフォンのトラブルを一件ずつ記録し、原因を探り、対応を試すことを繰り返してきました。成年後見の専門職、地元の金融機関、携帯ショップを展開する企業など、専門家の方々に意見をもらいながら、2025年6月に「見守り支援システム」の特許を出願しています。同じ年の10月からは東京と福岡で相談を受けはじめ、件数は500件を超えました。</p><p>目指しているのは、スマホ見守りサービス「あのね」を全国に届けることです。そのために、いまも現場に立っています。</p><p>合同会社Uribo 代表社員　藤原 寛</p><p class="hnote">補足：「破禁自棄効果」は、マーラットとゴードンが『Relapse Prevention』（1985年）で示した考え方（abstinence violation effect）です。依存の研究で言われてきたことを、スマホの支援に当てはめて考えています。すべての人に当てはまるとは限りません。</p><p class="hnote">身の危険があるとき、おどされているときは、本人が気づくのを待ちません。先に110や #9110 へ電話するよう伝えます。</p></section>
 <section id="phase2" class="p2"><h2>「あのね」の開発は、第二フェーズに入っています</h2>
 <p>スマホ見守りサービス「あのね」の開発は、うりぼのスマホ相談室と、うりぼのスマホ教材 for Educators の二つで進める第二フェーズに入っています。</p>
-<div class="p2-grid"><a class="p2-card" href="/smaho/soudan/"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室" loading="lazy" decoding="async"></picture><strong>うりぼのスマホ相談室</strong><span>障がいのある人のスマホの困りごとを、LINEで無料で相談できます。</span></a><a class="p2-card" href="/smaho/soudan/kyozai/"><img class="p2-mul" src="/smaho/soudan/kyozai/logo.webp" width="2048" height="1152" alt="うりぼのスマホ教材 for Educators" loading="lazy" decoding="async"><strong>うりぼのスマホ教材 for Educators</strong><span>支援者や先生が、印刷して配ったり貼ったりできる教材を、無料で置いています。</span></a></div>
+<div class="p2-grid"><a class="p2-card" href="/smaho/soudan/"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室" loading="lazy" decoding="async"></picture><strong>うりぼのスマホ相談室</strong><span>障がいのある人のスマホの困りごとを、LINEで無料で相談できます。</span></a><a class="p2-card" href="/smaho/soudan/kyozai/"><img class="p2-mul" src="/smaho/soudan/kyozai/logo.webp?v=20270102m" width="1500" height="855" alt="うりぼのスマホ教材 for Educators" loading="lazy" decoding="async"><strong>うりぼのスマホ教材 for Educators</strong><span>支援者や先生が、印刷して配ったり貼ったりできる教材を、無料で置いています。</span></a></div>
 <div class="p2-qr"><figure><img src="/smaho/soudan/line-qr.png" width="888" height="888" alt="うりぼのスマホ相談室のLINEを開くQRコード" loading="lazy" decoding="async"><figcaption>相談室のLINE</figcaption></figure><figure><img src="/smaho/soudan/kyozai/kyozai-qr.png" width="888" height="888" alt="うりぼのスマホ教材 for Educators のページを開くQRコード" loading="lazy" decoding="async"><figcaption>教材のページ</figcaption></figure><p>スマホのカメラで読み取ると開きます。</p></div>
 <p class="p2-credit">運営：合同会社Uribo／協力：ヘムシステム（合同会社猪ノ屋のIT・システム開発部門）</p>
 <p><a href="/smaho/anone/">スマホ見守りサービス「あのね」のページを見る</a>　<a href="https://inoya.tokyo/history/press/20270101_anone-phase2.html" target="_blank" rel="noopener">お知らせを読む</a></p></section>
 <section id="news"><h2>最新の動き</h2>
 <p class="sdnews"><!--NEWS:START--><time datetime="2027-01-01">2027.01.01</time><a href="https://inoya.tokyo/history/press/20270101_anone-phase2.html" target="_blank" rel="noopener" data-track="news_press">スマホ見守りサービス「あのね」、相談室と教材の二つで第二フェーズの開発を進めます</a><!--NEWS:END--></p>
 <p><a href="https://inoya.tokyo/history/" target="_blank" rel="noopener">社歴とお知らせの一覧</a></p></section>
+<section id="iinkai"><h2>HOUSE OF INOYA スマホ見守り委員会</h2>
+<style>#iinkai .ilogo{display:block;width:min(100%,420px);height:auto;margin:6px 0 16px}#iinkai .icred{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}</style>
+<img class="ilogo" src="/smaho/img/iinkai-yoko.png?v=20270102m" width="924" height="220" alt="HOUSE OF INOYA スマホ見守り委員会" loading="lazy" decoding="async">
+<p>うりぼのスマホ相談室、うりぼのスマホ教材、うりぼの困ったスマホは、HOUSE OF INOYA スマホ見守り委員会が運営しています。</p>
+<p>委員は、合同会社Uriboの支援員と、このサイトの運営に助言をくださった各専門分野の方々です。相談への返事も教材の中身も、現場で実際にあった話をもとに、委員会で確かめてから出しています。</p>
+<p class="icred">委員長　藤原 寛（合同会社Uribo 代表社員）<br>文章構成　猪ノ屋広尾</p></section>
 <section id="who"><h2>運営している会社</h2>
 <p>合同会社Uriboは、鹿児島市で障がいのある人のグループホーム「うりぼベース玉里」「うりぼベース清水」と、就労継続支援B型作業所「うりぼラボ」を運営しています。スマホ見守りサービス「あのね」では、これまでに500件を超える相談を受けました。</p>
 <p>代表の藤原寛は、依存症回復施設で5年間、障がい者グループホームで2年間、支援が必要な人のスマートフォンの使い方に関わってきました。</p>
@@ -329,13 +355,13 @@ body .hnote{font-size:.92rem;line-height:1.8;color:var(--muted);border-left:4px 
 </dl></section>
 <section id="group"><h2>合同会社Uriboの事業所</h2>
 <div class="bnrs">
-<a class="bnr" href="/base/"><picture><source media="(min-width:700px)" srcset="/smaho/soudan/img/bnr-base-pc.webp?v=20270102a" width="1200" height="400"><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102a" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
-<a class="bnr" href="/"><picture><source media="(min-width:700px)" srcset="/smaho/soudan/img/bnr-labo-pc.webp" width="1200" height="400"><img src="/smaho/soudan/img/bnr-labo-sp.webp" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/base/"><picture><source media="(min-width:700px)" srcset="/smaho/soudan/img/bnr-base-pc.webp?v=20270102a" width="1200" height="400"><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102m" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/"><picture><source media="(min-width:700px)" srcset="/smaho/soudan/img/bnr-labo-pc.webp" width="1200" height="400"><img src="/smaho/soudan/img/bnr-labo-sp.webp?v=20270102m" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
 </div>
 <p>私たちは、<a href="https://inoya.tokyo/" target="_blank" rel="noopener">HOUSE OF INOYA</a> の一員です。</p></section>
 </main>
 <footer><div class="wrap">
-<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：合同会社Uribo（代表社員 藤原寛）<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
+<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo　代表社員 藤原寛）<br>文章構成：猪ノ屋広尾<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
 <p class="tel">運営へのお問い合わせ：<a href="tel:07084825454">070-8482-5454</a>（毎日9:00から17:00）<br>スマホの相談は、LINEで受けています。</p>
 <p><a href="/">うりぼラボ</a>／<a href="/smaho/">うりぼのスマホ相談室（入口）</a>／<a href="/smaho/about/">私たちについて</a>／<a href="/smaho/anone/">スマホ見守りサービス「あのね」</a>／<a href="/smaho/privacy.html">プライバシーポリシー</a>／<a href="/about/">基本情報</a>／<a href="/base/">うりぼベース玉里・うりぼベース清水（グループホーム）</a>／<a href="/uribo/">合同会社Uribo</a>／<a href="https://inoya.tokyo/history/" target="_blank" rel="noopener">社歴・プレスリリース</a></p>
 <div class="inoya-banner" style="margin:22px auto 0;padding:16px 16px 0;max-width:1100px;border-top:1px solid rgba(128,128,128,.35);text-align:center;font-size:13px;line-height:1.8;color:inherit"><a href="https://inoya.tokyo/" target="_blank" rel="noopener" data-track="house_of_inoya_footer" style="display:inline-block;max-width:100%"><img src="/images/logo/house_of_inoya_banner.webp" alt="突き進む挑戦に、戦略を。STRATEGIC PARTNER — HOUSE OF INOYA" loading="lazy" decoding="async" width="1600" height="533" style="display:block;width:min(420px,86vw);height:auto;border-radius:10px;margin:0 auto"></a><p style="margin:10px 0 0;opacity:.9">私たちは、<a href="https://inoya.tokyo/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HOUSE OF INOYA</a> の一員です。</p></div>

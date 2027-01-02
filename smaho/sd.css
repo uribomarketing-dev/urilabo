@@ -124,6 +124,6 @@
   .sd-root .sd-btn-primary { font-size: 17px; }
 }
 
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/zenmarugothic-500-smaho.woff2?v=20270101c) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/zenmarugothic-500-smaho.woff2?v=20270102m) format("woff2"); }
 
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/zenmarugothic-700-smaho.woff2?v=20270101c) format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/zenmarugothic-700-smaho.woff2?v=20270102m) format("woff2"); }
