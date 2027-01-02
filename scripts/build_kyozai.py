@@ -844,7 +844,7 @@ def build_guide_page():
 <a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp?v=20270102m" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
 </div></aside>
 <footer><div class="wrap">
-<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo　代表社員 藤原寛）<br>文章構成：猪ノ屋広尾<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
+<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo）<br>文章構成：猪ノ屋広尾<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
 <p><a href="/">うりぼラボ</a>／<a href="/smaho/">うりぼのスマホ相談室（入口）</a>／<a href="/smaho/soudan/">相談する</a>／<a href="/smaho/about/">私たちについて</a>／<a href="/smaho/soudan/kyozai/">支援者・先生のための教材</a>／<a href="/smaho/privacy.html">プライバシーポリシー</a>／<a href="/about/">基本情報</a>／<a href="/base/">うりぼベース玉里・うりぼベース清水（グループホーム）</a>／<a href="/uribo/">合同会社Uribo</a></p>
 {banner}
 </div></footer>
