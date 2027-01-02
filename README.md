@@ -9,6 +9,8 @@ urilabo.com（うりぼラボ公式サイト）の正本です。運営は合同
 - uribo/ … 合同会社Uribo の全体紹介
 - smaho/ … スマホ見守りサービス「あのね」（新規の受付は一旦止めています）
 - ivy/ ・ 1-44/ … IVY と 1-44 by Uribo labo
+- hem/hearing/ … スマートフォン見守りサービスの月次ヒアリングの入力ページ（職員用。紙のシートのQRコードから開く。検索には出さず、sitemap.xml にも入れない。#k1〜#k12 でその回が開く。送り先は Formspree）
+- hem/hoshu/ … 服薬管理ボックスの週1回の点検の報告ページ（利用者が○×で送る。紙の保守点検シートのQRコードから開く。検索には出さず、sitemap.xml にも入れない。送り先は Formspree）
 - about/ ・ work/ ・ kengaku/ ・ kouchin/ ほか … 基本情報と案内のページ
 
 ## 反映のしかた

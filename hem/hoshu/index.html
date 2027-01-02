@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服薬管理ボックスの点検の報告</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;background:#f4f7f8;color:#05161a;line-height:2.1;font-size:19px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:23px;margin:0 0 14px;line-height:1.6}
+rt{font-size:.5em}
+.card{background:#fff;border:1px solid #d5dee1;border-radius:14px;padding:16px;margin:0 0 14px}
+.lab{display:block;font-weight:700;margin:10px 0 4px}
+.lab:first-child{margin-top:0}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid #9fb0b5;border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:100px;line-height:1.7}
+.two,.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label,.ans label{display:block;text-align:center;border:2px solid #9fb0b5;border-radius:12px;padding:10px 4px;font-weight:700;cursor:pointer;background:#fff}
+.two input,.ans input{position:absolute;opacity:0}
+label:has(input:checked){background:#176a82;border-color:#176a82;color:#fff}
+label:has(input:focus-visible){outline:3px solid #f2c200}
+.q p{margin:0 0 10px;font-weight:700}
+.no{display:inline-block;min-width:1.6em;color:#176a82;font-size:1.15em}
+.mk{display:block;font-size:40px;line-height:1.2}
+.tx{display:block;font-size:15px;line-height:1.4}
+.warn{background:#fff8d6;border:1px solid #e3cf6b;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-weight:700}
+button{width:100%;font:inherit;font-weight:800;font-size:24px;padding:18px;border:0;border-radius:999px;background:#176a82;color:#fff;cursor:pointer}
+button[disabled]{opacity:.5}
+#note{margin:14px 0 0;font-weight:700}
+#note.ng{color:#b3261e}
+#done{display:none;text-align:center;padding:40px 0}
+.foot{color:#5e6a6e;font-size:13px;margin-top:26px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<h1><ruby>服薬<rt>ふくやく</rt></ruby><ruby>管理<rt>かんり</rt></ruby>ボックスの<ruby>点検<rt>てんけん</rt></ruby>の<ruby>報告<rt>ほうこく</rt></ruby></h1>
+<form id="f" novalidate>
+<div class="card">
+<label class="lab" for="hi"><ruby>点検<rt>てんけん</rt></ruby>した<ruby>日<rt>ひ</rt></ruby></label>
+<input type="date" id="hi">
+<span class="lab"><ruby>箱<rt>はこ</rt></ruby>が<ruby>置<rt>お</rt></ruby>いてある<ruby>所<rt>ところ</rt></ruby></span>
+<div class="two"><label><input type="radio" name="place" value="玉里"><ruby>玉里<rt>たまざと</rt></ruby></label><label><input type="radio" name="place" value="清水"><ruby>清水<rt>しみず</rt></ruby></label></div>
+<label class="lab" for="box"><ruby>箱<rt>はこ</rt></ruby>の<ruby>番号<rt>ばんごう</rt></ruby></label>
+<input type="text" id="box" inputmode="numeric" maxlength="6" autocomplete="off">
+<label class="lab" for="who"><ruby>点検<rt>てんけん</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>（<ruby>名字<rt>みょうじ</rt></ruby>のはじめの1<ruby>文字<rt>もじ</rt></ruby>）</label>
+<input type="text" id="who" maxlength="4" autocomplete="off">
+</div>
+<div class="warn"><ruby>薬<rt>くすり</rt></ruby>には、さわりません。<ruby>薬<rt>くすり</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っていたら、<ruby>職員<rt>しょくいん</rt></ruby>に<ruby>知<rt>し</rt></ruby>らせてください。</div>
+<div class="card q"><p><span class="no">1</span><ruby>箱<rt>はこ</rt></ruby>が、いつもの<ruby>場所<rt>ばしょ</rt></ruby>にある。</p><div class="ans"><label><input type="radio" name="q1" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q1" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">2</span><ruby>箱<rt>はこ</rt></ruby>に、われたところや、ひびがない。</p><div class="ans"><label><input type="radio" name="q2" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q2" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">3</span>ふたが、きちんと<ruby>開<rt>あ</rt></ruby>く。きちんと<ruby>閉<rt>し</rt></ruby>まる。</p><div class="ans"><label><input type="radio" name="q3" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q3" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">4</span>センサーが、はがれていない。ずれていない。</p><div class="ans"><label><input type="radio" name="q4" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q4" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">5</span><ruby>名前<rt>なまえ</rt></ruby>のシールが、はがれていない。</p><div class="ans"><label><input type="radio" name="q5" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q5" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">6</span><ruby>箱<rt>はこ</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を、ふいた。</p><div class="ans"><label><input type="radio" name="q6" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q6" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">7</span><ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に、ごみや<ruby>空<rt>から</rt></ruby>の<ruby>袋<rt>ふくろ</rt></ruby>がない。</p><div class="ans"><label><input type="radio" name="q7" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q7" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div><div class="card q"><p><span class="no">8</span><ruby>箱<rt>はこ</rt></ruby>のまわりに、<ruby>物<rt>もの</rt></ruby>を<ruby>置<rt>お</rt></ruby>いていない。</p><div class="ans"><label><input type="radio" name="q8" value="○"><span class="mk">○</span><span class="tx">できた</span></label><label><input type="radio" name="q8" value="×"><span class="mk">×</span><span class="tx">できなかった</span></label></div></div>
+<div class="card">
+<label class="lab" for="free"><ruby>気<rt>き</rt></ruby>づいたこと（なければ、<ruby>書<rt>か</rt></ruby>かなくてよいです）</label>
+<textarea id="free"></textarea>
+</div>
+<input type="text" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button type="submit" id="send"><ruby>送<rt>おく</rt></ruby>る</button>
+<p id="note" role="status"></p>
+</form>
+<div id="done"><h1><ruby>送<rt>おく</rt></ruby>りました。</h1><p>ありがとうございました。</p><button type="button" id="again">べつの<ruby>箱<rt>はこ</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>する</button></div>
+<p class="foot">就労継続支援Ｂ型作業所うりぼラボ（合同会社Uribo）<br>依頼：合同会社猪ノ屋 ヘムシステム</p>
+</main>
+<script>
+const ITEMS=["箱が、いつもの場所にある。", "箱に、われたところや、ひびがない。", "ふたが、きちんと開く。きちんと閉まる。", "センサーが、はがれていない。ずれていない。", "名前のシールが、はがれていない。", "箱の外を、ふいた。", "箱の中に、ごみや空の袋がない。", "箱のまわりに、物を置いていない。"];
+const ENDPOINT='https://formspree.io/f/mjykpzal';
+const $=i=>document.getElementById(i);
+const t=new Date();$('hi').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const note=$('note');note.className='';note.textContent='';
+  if($('hp').value)return;
+  const place=document.querySelector('input[name=place]:checked');
+  const miss=ITEMS.findIndex((q,i)=>!document.querySelector('input[name=q'+(i+1)+']:checked'));
+  if(!place||!$('box').value.trim()||!$('who').value.trim()){note.className='ng';note.textContent='いちばん上の、所、箱の番号、点検した人を入れてください。';return}
+  if(miss>=0){note.className='ng';note.textContent=(miss+1)+'番に、○か×をおしてください。';return}
+  const body={_subject:'【のんだっけ？ 保守点検】'+place.value+'　箱'+$('box').value.trim(),'点検した日':$('hi').value,'置いてある所':place.value,'箱の番号':$('box').value.trim(),'点検した人':$('who').value.trim()};
+  ITEMS.forEach((q,i)=>{body[(i+1)+'　'+q]=document.querySelector('input[name=q'+(i+1)+']:checked').value});
+  body['気づいたこと']=$('free').value.trim();
+  $('send').disabled=true;note.textContent='送っています。';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error(r.status);
+    $('f').style.display='none';$('done').style.display='block';scrollTo(0,0);
+  }catch(err){note.className='ng';note.textContent='送れませんでした。もう一度「送る」をおしてください。だめなときは、職員を呼んでください。'}
+  $('send').disabled=false;
+});
+$('again').addEventListener('click',()=>{const w=$('who').value,h=$('hi').value;$('f').reset();$('who').value=w;$('hi').value=h;$('note').textContent='';$('done').style.display='none';$('f').style.display='block';scrollTo(0,0)});
+</script>
+</body>
+</html>
