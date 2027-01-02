@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""「うりぼのスマホ」（smaho/sim/）で使う文字だけを入れた Zen Maru Gothic を作り直す。
+"""「うりぼの困ったスマホ」（smaho/sim/）で使う文字だけを入れた Zen Maru Gothic を作り直す。
 
 使い方：python3 scripts/build_sim_font.py <ZenMaruGothic-Medium.ttf> <ZenMaruGothic-Bold.ttf>
 事例の文面はページの中のスクリプトに書いてあるので、<style> 以外の全部の文字を入れる。

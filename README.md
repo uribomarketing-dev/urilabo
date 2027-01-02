@@ -27,7 +27,7 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 - 「今月の確かめごと」… 12か月分の文面は scripts/season_data.py にあります。scripts/update_season.py が毎日、今月の分に印を付けます。文面を変えたときは `python3 scripts/update_season.py --rebuild` を動かし、書体（scripts/build_soudan_font.py。入口・相談する・私たちについての3ページ分）も作り直して、ページの書体の ?v=… を新しくします。
 - 更新日 … 構造化データの dateModified と本文の「更新日」は、deploy のときに scripts/update_modified.py が、そのページを最後に直した日にそろえます。手では直しません。
 
-「うりぼのスマホ」（smaho/sim/、スマホトラブルの練習シミュレーター）は1つのファイルでできています。事例の文面は smaho/sim/index.html の中の CASES にあります。文面を変えたら `python3 scripts/build_sim_font.py <Medium> <Bold>` で書体を作り直し、ページの woff2 の ?v=… を新しくします。「やること」の文は、公的機関の案内で確かめた内容だけを書きます（もとにした情報は、事例ごとの src に書く）。
+「うりぼの困ったスマホ」（smaho/sim/、スマホトラブルの練習シミュレーター）は1つのファイルでできています。事例の文面は smaho/sim/index.html の中の CASES にあります。文面を変えたら `python3 scripts/build_sim_font.py <Medium> <Bold>` で書体を作り直し、ページの woff2 の ?v=… を新しくします。「やること」の文は、公的機関の案内で確かめた内容だけを書きます（もとにした情報は、事例ごとの src に書く）。smaho/sim/#c1〜#c10 で開くと、その番号の事例がすぐ始まります。教材の一覧（smaho/soudan/kyozai/）の各カードにある「この紙に合う練習」は、この番号でつないでいます。事例の順番を変えたら、カードのリンクと、ページの中の KZ（事例に合う紙）も合わせます。
 
 ## 事実（日付・番号・金額・時間）を変えたときに直すファイル
 
