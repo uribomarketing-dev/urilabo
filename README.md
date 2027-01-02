@@ -19,7 +19,7 @@ main に入った変更は、GitHub Actions（.github/workflows/deploy.yml）が
 
 スマホのページは、入口（smaho/）から「相談する（smaho/soudan/）」「練習する（smaho/sim/）」「教える（smaho/soudan/kyozai/ と、その解説 guide/）」に分かれます。会社の紹介、「はじめに」、「あのね」の開発の話、事業所の一覧は「私たちについて（smaho/about/）」にまとめ、ほかのページには置きません。「あのね」の説明は smaho/anone/ にあります。どのページも、いちばん上に5つの部屋の並び（.rooms）を出します。1ページに見せる話は4つまでにし、それ以外は「もっと知りたいとき」の中にたたみます。
 
-入口・相談する・教える・私たちについての4ページのレイアウトは、各ページの <head> のいちばん最後にある <style id="gpt-layout"> に入っています（2027-01-01、ChatGPT作。Claudeが文言の一致を確かめて組み込み）。2027-01-02 に、残りの5ページ（練習する・教材の解説・あのね・プライバシーポリシー・利用規約）にも <style id="gpt-layout"> を入れ、4ページ分も後から足した所まで含む版に差し替えました。教材の解説は scripts/build_kyozai.py が作るので、そのレイアウトは scripts/gpt_layout_guide.css に置いてあります（直すときは、このファイルとページの両方）。運営の表記は「HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo）」、文章構成は「猪ノ屋広尾」です。委員会のロゴは smaho/img/iinkai-yoko.png と iinkai-ichigyo.png、「うりぼの困ったスマホ」のロゴは smaho/sim/logo.webp、教材のロゴは smaho/soudan/kyozai/logo.webp です。見た目を直すときは、ここを直します。LINEのボタン（.dock、.cta、上の .btn）を隠す指定は外してあります。
+入口・相談する・教える・私たちについての4ページのレイアウトは、各ページの <head> のいちばん最後にある <style id="gpt-layout"> に入っています（2027-01-01、ChatGPT作。Claudeが文言の一致を確かめて組み込み）。2027-01-02 に、残りの5ページ（練習する・教材の解説・あのね・プライバシーポリシー・利用規約）にも <style id="gpt-layout"> を入れ、4ページ分も後から足した所まで含む版に差し替えました。教材の解説は scripts/build_kyozai.py が作るので、そのレイアウトは scripts/gpt_layout_guide.css に置いてあります（直すときは、このファイルとページの両方）。運営の表記は「HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo）」、文章構成は「INOVISION」です。委員会のロゴは smaho/img/iinkai-yoko.png と iinkai-ichigyo.png、「うりぼの困ったスマホ」のロゴは smaho/sim/logo.webp、教材のロゴは smaho/soudan/kyozai/logo.webp です。見た目を直すときは、ここを直します。LINEのボタン（.dock、.cta、上の .btn）を隠す指定は外してあります。
 
 スマホのページでは、次の3つが自動で変わります（「最新の動き」は smaho/about/、「今月の確かめごと」は smaho/ に出ます）。
 
