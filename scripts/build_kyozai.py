@@ -787,6 +787,8 @@ def build_guide_page():
 </html>
 """
     (OUT / 'guide').mkdir(exist_ok=True)
+    from sm_fix import apply as sm_fix_apply
+    html_ = sm_fix_apply(html_)
     (OUT / 'guide/index.html').write_text(html_, encoding='utf-8')
 
 

@@ -8,7 +8,7 @@ a{color:var(--c)}
 .sp{display:none}
 .site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px 20px}
 .logo img{height:44px;width:auto}
-.gnav{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.gnav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
 .gnav a{text-decoration:none;color:var(--ink);font-weight:600}
 .gnav a:hover{color:var(--c)}
 .nav-toggle,.nav-burger{display:none}
@@ -18,7 +18,7 @@ a{color:var(--c)}
 .notice h2{margin:.2em 0 .8em;font-size:1.5rem}
 .right{text-align:right}.center{text-align:center}
 .sec-title{text-align:center;font-size:1.7rem;margin:64px 0 32px;line-height:1.4}
-.sec-title small{display:block;font-size:.8rem;letter-spacing:.2em;color:var(--c);margin-top:6px}
+.sec-title small{display:block;font-size:.94rem;letter-spacing:.2em;color:var(--c);margin-top:6px}
 .sec-title.en{letter-spacing:.15em;color:var(--c)}
 .lead-title{text-align:center;font-size:1.5rem;line-height:1.6;margin:0 0 32px}
 .lead-title em{font-style:normal;color:var(--c);background:linear-gradient(transparent 60%,#ffe9a8 60%)}
@@ -48,7 +48,7 @@ a{color:var(--c)}
 .flow{list-style:none;padding:0;margin:0;display:grid;gap:20px}
 .flow li{display:grid;grid-template-columns:90px 1fr;gap:20px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:20px}
 .flow li img{width:90px}
-.step-no{color:var(--c);font-weight:700;letter-spacing:.1em;font-size:.85rem}
+.step-no{color:var(--c);font-weight:700;letter-spacing:.1em;font-size:.94rem}
 .flow h3{margin:0 0 6px}
 .cta{text-align:center;margin:40px 0 0}
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:99px;padding:14px 36px;font-size:1.05rem;cursor:pointer}
@@ -56,7 +56,7 @@ a{color:var(--c)}
 .point{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center;margin-bottom:48px}
 .point.rev img{order:2}
 .point img{border-radius:10px;width:100%}
-.point h3 span{display:block;color:var(--c);font-size:.9rem;letter-spacing:.1em}
+.point h3 span{display:block;color:var(--c);font-size:.94rem;letter-spacing:.1em}
 .check-label{font-weight:700;color:var(--accent);margin-bottom:0}
 .voices{display:grid;gap:24px}
 .voice{display:grid;grid-template-columns:140px 1fr;gap:24px;background:var(--c2);border-radius:12px;padding:24px}
@@ -71,12 +71,12 @@ a{color:var(--c)}
 .contact-form label{display:grid;gap:6px;font-weight:700}
 .contact-form input,.contact-form select,.contact-form textarea{font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px;width:100%}
 .contact-form .btn{justify-self:center}
-.small{font-size:.85rem}
+.small{font-size:.94rem}
 .line img{margin:0 auto;max-width:260px}
 .info{width:100%;border-collapse:collapse}
 .info th,.info td{border:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
 .info th{background:var(--c2);width:30%;white-space:nowrap}
-.site-footer{background:#222;color:#ddd;text-align:center;padding:32px 16px;font-size:.9rem}
+.site-footer{background:#222;color:#ddd;text-align:center;padding:32px 16px;font-size:.94rem}
 .site-footer a{color:#ddd}
 .doc{max-width:820px;margin:0 auto;padding:40px 20px 80px}
 .doc h1{font-size:1.7rem}
