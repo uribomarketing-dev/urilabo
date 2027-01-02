@@ -669,6 +669,7 @@ def build_guide_page():
     gtag = re.search(r'<!-- Google tag \(gtag\.js\) -->.*?</script><script>.*?</script>', hub, re.S).group(0)
     style = re.search(r'<style>.*?</style>', hub, re.S).group(0)
     banner = re.search(r'<div class="inoya-banner".*?</div>', hub, re.S).group(0)
+    gpt = (ROOT / 'scripts/gpt_layout_guide.css').read_text(encoding='utf-8')  # GPTのレイアウト（2027-01-02）
     line = 'https://line.me/R/ti/p/@839fvugi'
     url = 'https://urilabo.com/smaho/soudan/kyozai/guide/'
     title = 'スマホトラブル教材の解説（支援者・先生用）｜背景にある事件と説明のしかた'
@@ -753,6 +754,8 @@ def build_guide_page():
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 {style}
+<style id="gpt-layout">
+{gpt}</style>
 <script src="/easy/easy-ja.js?v=20261219b" defer></script></head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -760,7 +763,7 @@ def build_guide_page():
 <nav class="rooms" aria-label="うりぼのスマホ相談室の中"><a href="/smaho/">入口</a><a href="/smaho/soudan/">相談する</a><a href="/smaho/sim/">練習する</a><a href="/smaho/soudan/kyozai/" aria-current="page">教える</a><a href="/smaho/about/">私たち</a></nav><style>.rooms{{display:flex;gap:4px;overflow-x:auto;padding:8px 8px;border-bottom:1px solid var(--line);background:var(--bg);font-size:.84rem;font-weight:700;white-space:nowrap;-webkit-overflow-scrolling:touch}}.rooms a{{flex:none;padding:6px 9px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:36px;line-height:1.5}}.rooms a[aria-current]{{background:var(--ink);color:var(--bg);border-color:var(--ink)}}@media(min-width:760px){{.rooms{{justify-content:center}}}}details.fold{{margin:0 0 10px}}details.fold>summary{{font-size:1.1rem}}.foldin{{padding:6px 16px 14px}}.foldin>*:first-child{{margin-top:8px}}.folds{{margin:34px 0 0}}.folds>h2{{font-size:1rem;color:var(--muted);border:0;padding:0;margin:0 0 10px}}</style>
 <div class="band" data-easy-hide><div class="wrap">
 <p class="crumb"><a href="/">うりぼラボ</a> › <a href="/smaho/">うりぼのスマホ相談室</a> › <a href="/smaho/soudan/kyozai/">教える</a> › 教材の解説</p>
-<p class="hero-logo"><picture><source srcset="/smaho/soudan/logo.webp" type="image/webp"><img src="/smaho/soudan/logo.png" width="720" height="360" alt="うりぼのスマホ相談室"></picture></p>
+<p class="hero-logo"><img src="/smaho/soudan/kyozai/logo.webp?v=20270102m" width="1500" height="855" alt="うりぼのスマホ教材 for Educators"></p>
 <p class="catch">教材の後ろにある、<br>実際のトラブルを知る</p>
 <h1>スマホトラブル教材の解説（支援者・先生用）</h1>
 <p class="lead">教材を配る人、貼る人、授業や集まりで話す人が、理由まで説明できて、本人と一緒に動けるようにするためのページです。</p>
@@ -837,11 +840,11 @@ def build_guide_page():
 <p class="meta">受付時間：毎日9:00〜17:00／相談は無料</p></div>
 </main>
 <aside class="ads" aria-label="広告"><style>.ads{{max-width:740px;margin:28px auto 0;padding:0 16px}}.ads .adlab{{font:700 12px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;letter-spacing:.08em;margin:0 0 6px;opacity:.75}}.ads .bnrs{{display:grid;gap:12px;grid-template-columns:1fr;margin:0}}@media(min-width:700px){{.ads .bnrs{{grid-template-columns:1fr 1fr}}}}.ads .bnr{{display:block;border:1px solid rgba(128,128,128,.45);overflow:hidden}}.ads .bnr img{{display:block;width:100%;height:auto}}</style><p class="adlab">広告</p><div class="bnrs">
-<a class="bnr" href="/base/" data-track="ad_base"><picture><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102a" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
-<a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/base/" data-track="ad_base"><picture><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102m" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp?v=20270102m" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
 </div></aside>
 <footer><div class="wrap">
-<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：合同会社Uribo（代表社員 藤原寛）<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
+<p>うりぼのスマホ相談室（障がいのある人のスマホトラブル相談）<br>運営：HOUSE OF INOYA スマホ見守り委員会（合同会社Uribo　代表社員 藤原寛）<br>文章構成：猪ノ屋広尾<br>〒899-4325 鹿児島県霧島市国分松木町18番27号206号</p>
 <p><a href="/">うりぼラボ</a>／<a href="/smaho/">うりぼのスマホ相談室（入口）</a>／<a href="/smaho/soudan/">相談する</a>／<a href="/smaho/about/">私たちについて</a>／<a href="/smaho/soudan/kyozai/">支援者・先生のための教材</a>／<a href="/smaho/privacy.html">プライバシーポリシー</a>／<a href="/about/">基本情報</a>／<a href="/base/">うりぼベース玉里・うりぼベース清水（グループホーム）</a>／<a href="/uribo/">合同会社Uribo</a></p>
 {banner}
 </div></footer>

@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","LearningResource"],"@id":"https://urilabo.com/smaho/sim/#app","url":"https://urilabo.com/smaho/sim/","name":"うりぼの困ったスマホ","description":"うりぼのスマホを動かして、偽のSMS、ゲームの課金、SNSでのお金の要求など10の事例を画面の中で練習できます。どこで止まれば被害がいくらで済むかを最後に確かめます。支援者や先生が、本人と一緒に使う無料の教材です。登録はいりません。","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"learningResourceType":"シミュレーション","educationalUse":"練習","audience":{"@type":"EducationalAudience","educationalRole":"支援者・教員"},"datePublished":"2027-01-01","dateModified":"2027-01-01","publisher":{"@id":"https://urilabo.com/about/#uribo-llc"},"isPartOf":[{"@type":"WebSite","@id":"https://urilabo.com/#website"},{"@type":"WebPage","@id":"https://urilabo.com/smaho/#page","name":"うりぼのスマホ相談室","url":"https://urilabo.com/smaho/"}],"author":{"@id":"https://urilabo.com/about/#fujiwara-hiroshi"},"hasPart":{"@type":"ItemList","name":"練習できる事例","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"警察庁を名乗るSMS","description":"アプリを入れるように言われる"},{"@type":"ListItem","position":2,"name":"宅配の不在のお知らせ","description":"リンクの先でパスワードを聞かれる"},{"@type":"ListItem","position":3,"name":"ゲームの課金","description":"「あと1回」が止まらない"},{"@type":"ListItem","position":4,"name":"「当選しました」","description":"送料だけ、と言ってカード番号を聞かれる"},{"@type":"ListItem","position":5,"name":"SNSで知り合った人","description":"「すぐ返す」「だれにも言わないで」"},{"@type":"ListItem","position":6,"name":"「初回無料」のお試し","description":"小さい字に、2回目からの金額"},{"@type":"ListItem","position":7,"name":"「写真を送って」","description":"送ったあとで、お金を求められる"},{"@type":"ListItem","position":8,"name":"「請求をチャラにする」","description":"口座やスマホを渡すように言われる"},{"@type":"ListItem","position":9,"name":"大人向けサイトの請求","description":"押しただけで「登録完了」と出る"},{"@type":"ListItem","position":10,"name":"「ウイルスが見つかりました」","description":"画面の番号に電話をさせる"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"うりぼラボ","item":"https://urilabo.com/"},{"@type":"ListItem","position":2,"name":"うりぼのスマホ相談室","item":"https://urilabo.com/smaho/"},{"@type":"ListItem","position":3,"name":"練習する（うりぼの困ったスマホ）","item":"https://urilabo.com/smaho/sim/"}]}]}</script>
 <style>
-@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(/fonts/zenmarugothic-500-sim.woff2?v=20270102k) format("woff2")}
-@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(/fonts/zenmarugothic-700-sim.woff2?v=20270102k) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(/fonts/zenmarugothic-500-sim.woff2?v=20270102m) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(/fonts/zenmarugothic-700-sim.woff2?v=20270102m) format("woff2")}
 /* 誰が：支援者・先生が、スマホかタブレットで本人と一緒に使う。主役：画面の中のスマホ。書体 Zen Maru Gothic、主色こげ茶、差し色は黄 */
 :root{--ink:#331700;--sub:#6b5344;--line:#e3d5c2;--bg:#fff;--soft:#fbf6ee;--yellow:#f5c400;--mark:#fff1b8;--red:#b3261e;--green:#1f6b3a;--phone:#2a1a10}
 @media (prefers-color-scheme:dark){:root{--ink:#f6ece0;--sub:#cdbba8;--line:#5a4636;--bg:#1d140e;--soft:#2a1d14;--mark:#4a3d10;--red:#ff8a80;--green:#8fd6a5;--phone:#000}}
@@ -37,8 +37,93 @@ button{font:inherit;color:inherit;cursor:pointer}
 .small{font-size:.88rem;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="gpt-layout">
+:root{color-scheme:light;--ink:#331700;--muted:#6a5140;--sub:#6a5140;--line:#e7d9c2;--bg:#fff9f0;--soft:#fffaf0;--soft2:#fff1cf;--yellow:#fdd048;--mark:#fff1cf;--accent:#331700;--accent-ink:#fffaf0;--radius:4px;--linegreen:#06c755}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;font-size:16px;font-weight:500;line-height:1.8;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+body :focus-visible:not(.phone *){outline:3px solid #331700;outline-offset:3px}
+body a:not(.phone *){text-underline-offset:3px}
+body header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+body header.top .wrap{width:min(calc(100% - 32px),1080px);margin:auto;padding:3px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+body header.top .wrap>a:first-child{display:flex;align-items:center;min-height:48px;max-width:42%}
+body header.top img{height:48px;width:auto;max-width:100%;padding:0;background:transparent;border-radius:0;object-fit:contain}
+body header.top .btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;font-size:13px;line-height:1.35;font-weight:700;text-decoration:none;border-radius:4px;border:1px solid #06c755;background:#06c755;color:#331700}
+body nav.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0 max(0px,calc((100% - 700px)/2));width:100%;overflow:visible;background:var(--bg);border-bottom:1px solid var(--line)}
+body nav.rooms a{display:flex;justify-content:center;align-items:center;min-width:0;min-height:48px;padding:4px 0;border:0;border-radius:0;border-bottom:3px solid transparent;white-space:nowrap;line-height:1.3;font-size:clamp(12px,3.8vw,16px);font-weight:700;color:#331700;text-decoration:none}
+body nav.rooms a[aria-current]{background:var(--soft2);border-bottom-color:var(--ink)}
+body footer{border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink);background:var(--bg);padding:20px 0}
+
+/* .phone とその内部のセレクタには手を加えない。 */
+body>div.wrap{width:min(calc(100% - 32px),1080px);max-width:none;margin:0 auto;padding:22px 0 40px}
+body>div.wrap>header:not(.top){display:block;max-width:740px;margin:0 auto 26px}
+body>div.wrap>header .hd{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:8px;align-items:center;margin:0 0 18px;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+body>div.wrap>header .hd .brand{font-size:13px;line-height:1.5;color:var(--muted)}
+body>div.wrap>header .hd .brand a{display:inline-flex;align-items:center;min-height:48px}
+body>div.wrap>header .hd h1{font-size:clamp(22px,5.8vw,32px);line-height:1.4;letter-spacing:0;margin:5px 0}
+body>div.wrap>header .hd .sub{font-size:14px;line-height:1.65;margin:4px 0 0;font-weight:700;color:var(--muted)}
+body>div.wrap>header .hd>img{width:86px;max-width:100%;height:auto;justify-self:end}
+body>div.wrap>header .hd:has(.sim-logo){display:block}
+body>div.wrap>header .hd .sim-logo{display:block;width:min(100%,460px);height:auto;margin:0 auto 14px}
+body>div.wrap>header .hd:has(.sim-logo)>img:not(.sim-logo){display:none}
+body>div.wrap>header .hd:has(.sim-logo) h1,body>div.wrap>header .hd:has(.sim-logo) .sub{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body>div.wrap>header .lead{font-size:16px;line-height:1.85}
+body>div.wrap>header .note{border:1px solid var(--line);border-left:4px solid #fdd048;background:#fff1cf;border-radius:4px;padding:12px;font-size:14px;line-height:1.7}
+body main>#home,body main>#real,body main>#play{max-width:740px;margin-inline:auto}
+body main>#home>h2,body main>#real>h2,body #r3>h2{font-size:22px;line-height:1.5;border:0;padding:0;margin:24px 0 14px}
+body #caselist{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+body #caselist li{min-width:0}
+body #caselist button,body #caselist li:first-child button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 10px;min-height:80px;border:1px solid #e7d9c2;border-radius:4px;background:#fffdf9;width:100%;text-align:left}
+body #caselist button .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff1cf;color:#331700;font-size:17px}
+body #caselist button b,body #caselist li:first-child button b{font-size:16px;line-height:1.5}
+body #caselist button .k{font-size:13px;line-height:1.55;margin-top:3px}
+body #caselist button .done:not(:empty){color:#331700;font-size:12px;padding:4px 6px;background:#fdd048;border-radius:4px}
+body #caselist button:has(.done:not(:empty)){border-color:#c7a963;background:#fffaf0}
+body #real{padding-top:14px;border-top:1px solid var(--line);margin-top:28px}
+body #real article.real{border:1px solid var(--line);border-radius:4px;padding:14px;margin:0 0 12px;background:#fffdf9}
+body #real article.real h3{margin:0 0 8px;font-size:17px}
+body #real article.real .rbtn button{min-height:48px;border-radius:4px;border:1px solid #9c856e}
+body #real article.real details summary{min-height:48px}
+body #play>.back{min-height:48px;display:inline-flex;align-items:center;text-underline-offset:4px}
+body #play>.ctitle{font-size:22px}
+body #stage{padding:16px 0 22px}
+body #stage>.acts button{min-height:56px;border-radius:4px}
+body #result>div.face{margin:16px 0;padding:12px;background:#fffdf9;border:1px solid var(--line);border-radius:4px;grid-template-columns:84px 38px minmax(0,1fr)}
+body #result .face img{width:84px}body #result .face svg{width:38px}body #result .stamp{font-size:18px}
+body #result .verdict{text-align:left;margin:0 0 20px}
+body #result .feel,body #result #r2,body #result #r3{margin:18px 0;padding:16px;background:#fffdf9;border:1px solid var(--line);border-radius:4px}
+body #result .feel h3{text-align:left;font-size:18px}
+body #result .two button{border-radius:4px}
+body #result .todo{padding:12px;border-radius:4px;background:#fff1cf;margin:14px 0}
+body #result .todo h3{font-size:17px;margin:0 0 8px}
+body #result .tel a,body #result .after a,body #result .after button,body #result .more{min-height:48px}
+body #result .after a,body #result .after button,body #result .more{border-radius:4px}
+body #result .after a.line{background:#06c755;color:#331700;border-color:#06c755}
+body #result .after:not([hidden]){gap:10px}
+body #result .ladder{padding:0}
+body #result #r3[hidden],body #result #r2[hidden],body #result .feel[hidden],body #result .after[hidden]{display:none}
+@media(min-width:760px){body>div.wrap>header .hd{grid-template-columns:minmax(0,1fr) 112px}body>div.wrap>header .hd>img{width:112px}body #caselist{grid-template-columns:repeat(2,minmax(0,1fr))}body #result>div.face{grid-template-columns:104px 52px minmax(0,1fr)}}
+
+/* 共通：本文と広告を区別。既存のバナー画像を差し替えて使用。 */
+body aside.ads{width:min(calc(100% - 32px),1080px);max-width:none;margin:40px auto 0;padding:18px 0 20px;border-top:1px solid #e7d9c2;border-bottom:1px solid #e7d9c2;background:transparent}
+body aside.ads .adlab{margin:0 0 10px;padding:0;font:700 13px/1.6 "Zen Maru Gothic",sans-serif;color:#6a5140;letter-spacing:.08em;text-align:left}
+body aside.ads .bnrs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+body aside.ads a.bnr{display:block;min-height:48px;border:1px solid #e7d9c2;border-radius:4px;overflow:hidden;background:#fffaf0;padding:0}
+body aside.ads .bnr picture,body aside.ads .bnr img{display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:0}
+body aside.ads a.bnr:focus-visible{outline:3px solid #331700;outline-offset:3px}
+body footer .tel{padding:14px 12px;margin:16px 0;border-block:1px solid #e7d9c2;background:#fff9f0;font-size:14px;line-height:1.7;color:#331700}
+body footer .tel a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;color:#331700;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:760px){body aside.ads .bnrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* PC用バナーも既存HTML無変更で切り替える（画像ファイルの配置は実装指示参照）。 */
+@media(min-width:760px){
+ body aside.ads a.bnr[href="/base/"] img{content:url("/smaho/soudan/img/bnr-base-pc.webp?v=20270102m");aspect-ratio:3/1;object-fit:contain}
+ body aside.ads a.bnr[href="/"] img{content:url("/smaho/soudan/img/bnr-labo-pc.webp?v=20270102m");aspect-ratio:3/1;object-fit:contain}
+}
+/* Claudeの点検で追加：いまいる部屋の文字が地色と同じで見えなかったため */
+body nav.rooms a[aria-current]{color:var(--ink)}
+</style>
 </head>
 <body>
+<header class="top"><div class="wrap"><a href="/" aria-label="うりぼラボ トップページへ"><img src="/images/logo_labo.png" width="700" height="379" alt="DX特化型・事業創出型 就労継続支援B型作業所 うりぼラボ"></a><a class="btn sm" href="https://line.me/R/ti/p/@839fvugi" target="_blank" rel="noopener">LINEで相談する</a></div></header>
 <nav class="rooms" aria-label="うりぼのスマホ相談室の中"><a href="/smaho/">入口</a><a href="/smaho/soudan/">相談する</a><a href="/smaho/sim/" aria-current="page">練習する</a><a href="/smaho/soudan/kyozai/">教える</a><a href="/smaho/about/">私たち</a></nav>
 <style>.rooms{display:flex;gap:4px;overflow-x:auto;padding:8px 8px;border-bottom:1px solid var(--line);font-size:.84rem;font-weight:700;white-space:nowrap}.rooms a{flex:none;padding:6px 9px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:36px;line-height:1.5}.rooms a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}@media(min-width:760px){.rooms{justify-content:center}}</style>
 <div class="wrap">
@@ -53,8 +138,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hd img{width:92px;height:auto;display:block}
 </style>
 <header>
-<div class="hd"><div><p class="brand"><a href="/smaho/">うりぼのスマホ相談室</a>　練習する</p>
-<h1>うりぼの困ったスマホ</h1></div><img src="uribo-phone.webp" width="439" height="480" alt="スマホを見ているうりぼ"></div>
+<div class="hd"><img class="sim-logo" src="/smaho/sim/logo.webp?v=20270102m" width="1200" height="600" alt=""><div><p class="brand"><a href="/smaho/">うりぼのスマホ相談室</a>　練習する</p>
+<h1>うりぼの困ったスマホ</h1><p class="sub">スマホトラブル シミュレーター</p></div><img src="uribo-phone.webp" width="439" height="480" alt="スマホを見ているうりぼ"></div>
 <p class="lead">これは、うりぼのスマホです。あやしい画面が次々に届きます。うりぼの代わりに、あなたが動かしてください。どこで止まれば被害がいくらで済むかを、最後に確かめます。</p>
 <p class="note">ここに出る画面は、全部つくりものです。名前と金額は例です。国民生活センターや警察庁などが注意を呼びかけている手口を、よくある流れにまとめました。</p>
 </header>
@@ -239,13 +324,14 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
 footer p{margin:0 0 6px}
 </style>
 <aside class="ads" aria-label="広告"><style>.ads{max-width:740px;margin:28px auto 0;padding:0 16px}.ads .adlab{font:700 12px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;letter-spacing:.08em;margin:0 0 6px;opacity:.75}.ads .bnrs{display:grid;gap:12px;grid-template-columns:1fr;margin:0}@media(min-width:700px){.ads .bnrs{grid-template-columns:1fr 1fr}}.ads .bnr{display:block;border:1px solid rgba(128,128,128,.45);overflow:hidden}.ads .bnr img{display:block;width:100%;height:auto}</style><p class="adlab">広告</p><div class="bnrs">
-<a class="bnr" href="/base/" data-track="ad_base"><picture><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102a" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
-<a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/base/" data-track="ad_base"><picture><img src="/smaho/soudan/img/bnr-base-sp.webp?v=20270102m" width="800" height="600" alt="うりぼベース玉里・うりぼベース清水　鹿児島市のグループホーム（共同生活援助）　空き状況と見学の相談を見る" loading="lazy" decoding="async"></picture></a>
+<a class="bnr" href="/" data-track="ad_labo"><picture><img src="/smaho/soudan/img/bnr-labo-sp.webp?v=20270102m" width="800" height="600" alt="うりぼラボ　DX特化型・事業創出型 就労継続支援B型作業所　見学と体験の案内を見る" loading="lazy" decoding="async"></picture></a>
 </div></aside>
 <footer>
 <p>急ぐときは先に電話してください。身の危険は110、詐欺やおどしは #9110、契約や請求は188です。</p>
 <p>うりぼのスマホ相談室は、LINEで毎日9:00から17:00に受け付けています。相談は無料です。</p>
-<p>運営：合同会社Uribo（鹿児島市でグループホーム「うりぼベース玉里」「うりぼベース清水」と、就労継続支援B型作業所「うりぼラボ」を運営しています）</p>
+<p>運営：HOUSE OF INOYA スマホ見守り委員会／文章構成：猪ノ屋広尾</p>
+<p>合同会社Uribo（鹿児島市でグループホーム「うりぼベース玉里」「うりぼベース清水」と、就労継続支援B型作業所「うりぼラボ」を運営しています）</p>
 <p><a href="/smaho/">うりぼのスマホ相談室（入口）</a>　<a href="/smaho/about/">私たちについて</a>　<a href="/">うりぼラボ</a>　<a href="/base/">うりぼベース玉里・うりぼベース清水</a></p>
 <div class="inoya-banner" style="margin:22px auto 0;padding:16px 16px 0;max-width:1100px;border-top:1px solid rgba(128,128,128,.35);text-align:center;font-size:13px;line-height:1.8;color:inherit"><a href="https://inoya.tokyo/" target="_blank" rel="noopener" data-track="house_of_inoya_footer" style="display:inline-block;max-width:100%"><img src="/images/logo/house_of_inoya_banner.webp" alt="突き進む挑戦に、戦略を。STRATEGIC PARTNER — HOUSE OF INOYA" loading="lazy" decoding="async" width="1600" height="533" style="display:block;width:min(420px,86vw);height:auto;border-radius:10px;margin:0 auto"></a><p style="margin:10px 0 0;opacity:.9">私たちは、<a href="https://inoya.tokyo/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HOUSE OF INOYA</a> の一員です。</p></div>
 </footer>
